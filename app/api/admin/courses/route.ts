@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireApiAdmin, requireApiStaff, writeAudit, zodError } from '@/lib/api';
 import type { Course } from '@/lib/types';
 import { slugify } from '@/lib/utils';
+import { uuidSchema } from '@/lib/validation';
 
 const status = z.enum(['draft', 'published', 'archived']);
 
@@ -16,7 +17,7 @@ const createSchema = z.object({
 });
 
 const updateSchema = z.object({
-  id: z.string().uuid(),
+  id: uuidSchema,
   title: z.string().trim().min(2).max(160).optional(),
   slug: z.string().trim().max(160).optional(),
   description: z.string().trim().max(4000).optional().nullable(),
@@ -25,7 +26,7 @@ const updateSchema = z.object({
   certificate_enabled: z.boolean().optional(),
 });
 
-const deleteSchema = z.object({ id: z.string().uuid() });
+const deleteSchema = z.object({ id: uuidSchema });
 
 export async function GET() {
   const auth = await requireApiStaff();

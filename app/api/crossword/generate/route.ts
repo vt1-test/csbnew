@@ -3,9 +3,10 @@ import { z } from 'zod';
 import { requireApiStaff, writeAudit, zodError } from '@/lib/api';
 import { generateCrossword } from '@/lib/crossword/generator';
 import type { Json } from '@/lib/types';
+import { uuidSchema } from '@/lib/validation';
 
 const schema = z.object({
-  courseId: z.string().uuid(),
+  courseId: uuidSchema,
   seed: z.number().int().min(0).max(1_000_000_000).optional(),
   size: z.number().int().min(11).max(31).optional(),
   save: z.boolean().optional(),

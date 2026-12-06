@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import Papa from 'papaparse';
-import { z } from 'zod';
 import { requireApiStaff, writeAudit } from '@/lib/api';
+import { uuidSchema } from '@/lib/validation';
 
 type CsvRow = {
   term?: string;
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   if (!auth.ok) return auth.response;
 
   const form = await request.formData();
-  const courseId = z.string().uuid().safeParse(String(form.get('courseId') ?? ''));
+  const courseId = uuidSchema.safeParse(String(form.get('courseId') ?? ''));
   if (!courseId.success) {
     return NextResponse.json({ error: 'A valid courseId is required.' }, { status: 400 });
   }

@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireApiStaff, writeAudit, zodError } from '@/lib/api';
+import { uuidSchema } from '@/lib/validation';
 
 const createSchema = z.object({
-  courseId: z.string().uuid(),
+  courseId: uuidSchema,
   term: z.string().trim().min(1).max(200),
   definition: z.string().trim().min(1).max(4000),
   sort_order: z.number().int().min(0).optional(),
@@ -11,21 +12,21 @@ const createSchema = z.object({
 });
 
 const updateSchema = z.object({
-  id: z.string().uuid(),
+  id: uuidSchema,
   term: z.string().trim().min(1).max(200).optional(),
   definition: z.string().trim().min(1).max(4000).optional(),
   sort_order: z.number().int().min(0).optional(),
   crossword_eligible: z.boolean().optional(),
 });
 
-const deleteSchema = z.object({ id: z.string().uuid() });
+const deleteSchema = z.object({ id: uuidSchema });
 
 export async function GET(request: Request) {
   const auth = await requireApiStaff();
   if (!auth.ok) return auth.response;
 
   const courseId = new URL(request.url).searchParams.get('courseId');
-  const parsed = z.string().uuid().safeParse(courseId);
+  const parsed = uuidSchema.safeParse(courseId);
   if (!parsed.success) return NextResponse.json({ error: 'courseId is required' }, { status: 400 });
 
   const { data, error } = await auth.supabase

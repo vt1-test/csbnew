@@ -3,9 +3,10 @@ import { z } from 'zod';
 import { requireApiAdmin, writeAudit, zodError } from '@/lib/api';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { UserRole } from '@/lib/types';
+import { uuidSchema } from '@/lib/validation';
 
 const schema = z.object({
-  userId: z.string().uuid(),
+  userId: uuidSchema,
   role: z.enum(['learner', 'instructor', 'admin']),
 });
 

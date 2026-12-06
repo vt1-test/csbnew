@@ -61,5 +61,6 @@ test.describe('authenticated learner', () => {
 
     await expect(page.getByText('Deck complete')).toBeVisible();
     await expect(page.getByText(/Score 100%/)).toBeVisible();
+    await expect(page.getByText(/Passed\. Progress saved\.|Attempt saved\./)).toBeVisible();
   });
 });

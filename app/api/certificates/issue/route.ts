@@ -3,10 +3,11 @@ import { z } from 'zod';
 import { requireApiUser, writeAudit, zodError } from '@/lib/api';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { REQUIRED_ACTIVITIES, finalScore, isCourseComplete } from '@/lib/certificates';
+import { uuidSchema } from '@/lib/validation';
 
 const schema = z.object({
-  courseId: z.string().uuid(),
-  userId: z.string().uuid().optional(),
+  courseId: uuidSchema,
+  userId: uuidSchema.optional(),
 });
 
 export async function POST(request: Request) {

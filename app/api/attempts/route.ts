@@ -3,9 +3,10 @@ import { z } from 'zod';
 import { requireApiUser, zodError } from '@/lib/api';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { Json } from '@/lib/types';
+import { uuidSchema } from '@/lib/validation';
 
 const schema = z.object({
-  courseId: z.string().uuid(),
+  courseId: uuidSchema,
   activity: z.enum(['glossary', 'flashcards', 'quiz', 'matching', 'crossword', 'adventure']),
   score: z.number().int().min(0).max(100),
   correct: z.number().int().min(0),
