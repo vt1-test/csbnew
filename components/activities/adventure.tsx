@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Term } from '@/lib/types';
 import { generateQuiz } from '@/lib/quiz/generator';
 import { Button } from '@/components/ui/button';
@@ -10,9 +10,10 @@ import { percentage } from '@/lib/scoring';
 const ENEMIES = ['Jargon Golem', 'Noise Wraith', 'Deadline Drake', 'Plagiarism Phantom', 'Typo Troll'];
 
 export default function Adventure({ terms, courseId }: { terms: Term[]; courseId: string }) {
+  const [mounted, setMounted] = useState(false);
   const questions = useMemo(
-    () => (terms.length >= 4 ? generateQuiz(terms, 15) : []),
-    [terms],
+    () => (mounted && terms.length >= 4 ? generateQuiz(terms, 15) : []),
+    [terms, mounted],
   );
   const [index, setIndex] = useState(0);
   const [hp, setHp] = useState(3);
@@ -30,9 +31,13 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
     passed?: boolean;
   } | null>(null);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   if (terms.length < 4) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
         The adventure needs at least four glossary terms.
       </div>
     );
@@ -100,13 +105,15 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
 
   if (over) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl bg-slate-900 p-8 text-center text-white shadow-xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-amber-400">Quest complete</p>
-        <h2 className="mt-2 text-3xl font-bold">{over.won ? 'Victory!' : 'Defeated'}</h2>
-        <p className="mt-3 text-slate-300">
+      <div className="mx-auto max-w-xl rounded border border-ink-800 bg-ink-900 p-8 text-center text-white">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-300">Quest complete</p>
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
+          {over.won ? 'Victory!' : 'Defeated'}
+        </h2>
+        <p className="mt-3 text-ink-300">
           {defeated} of {ENEMIES.length} enemies beaten · {over.score}%
         </p>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-ink-400">
           {over.saved
             ? over.passed
               ? 'Attempt saved and passed. Adventure is a bonus activity.'
@@ -121,11 +128,19 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
     );
   }
 
+  if (!mounted) {
+    return (
+      <div className="mx-auto max-w-3xl rounded border border-ink-800 bg-ink-900 p-8 text-center text-sm text-ink-400">
+        Preparing your quest…
+      </div>
+    );
+  }
+
   if (!question) return null;
 
   return (
     <div
-      className={`mx-auto max-w-3xl rounded-2xl bg-slate-900 p-6 text-white shadow-xl transition ${
+      className={`mx-auto max-w-3xl rounded border border-ink-800 bg-ink-900 p-6 text-white transition ${
         flash === 'hit' ? 'ring-4 ring-emerald-400' : flash === 'miss' ? 'ring-4 ring-rose-500' : ''
       }`}
     >
@@ -134,7 +149,7 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
           You: {'❤️'.repeat(Math.max(0, hp))}
           {'🖤'.repeat(Math.max(0, 3 - hp))}
         </span>
-        <span className="font-semibold text-amber-300">
+        <span className="font-bold text-brand-300">
           {ENEMIES[stage] ?? ENEMIES[ENEMIES.length - 1]}
         </span>
         <span aria-label={`Enemy health ${enemyHp} of 3`}>
@@ -143,18 +158,18 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
         </span>
       </div>
 
-      <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-slate-800">
+      <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-ink-800">
         <div
-          className="h-full rounded-full bg-amber-400 transition-all"
+          className="h-full rounded-full bg-brand-500 transition-all"
           style={{ width: `${(stage / ENEMIES.length) * 100}%` }}
         />
       </div>
 
-      <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">
         Enemy {Math.min(stage + 1, ENEMIES.length)} of {ENEMIES.length} · Question {index + 1} of{' '}
         {questions.length}
       </p>
-      <h2 className="mt-2 text-lg font-semibold leading-relaxed">{question.prompt}</h2>
+      <h2 className="mt-2 text-lg font-bold leading-relaxed">{question.prompt}</h2>
 
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
         {question.options.map((option, optionIndex) => (
@@ -163,7 +178,7 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
             type="button"
             onClick={() => answer(optionIndex)}
             disabled={busy}
-            className="rounded-xl bg-slate-800 p-3.5 text-left text-sm leading-relaxed transition hover:bg-indigo-700 disabled:opacity-60"
+            className="rounded bg-ink-800 p-3.5 text-left text-sm leading-relaxed transition hover:bg-brand-700 disabled:opacity-60"
           >
             {option}
           </button>

@@ -8,7 +8,7 @@ export type ToastVariant = 'success' | 'error' | 'info';
 const styles: Record<ToastVariant, string> = {
   success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
   error: 'border-rose-200 bg-rose-50 text-rose-900',
-  info: 'border-indigo-200 bg-indigo-50 text-indigo-900',
+  info: 'border-brand-200 bg-brand-50 text-brand-900',
 };
 
 export function Toast({
@@ -34,7 +34,7 @@ export function Toast({
     <div
       role="status"
       className={cn(
-        'flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm shadow-sm',
+        'flex items-start justify-between gap-3 rounded border px-4 py-3 text-sm shadow-soft',
         styles[variant],
       )}
     >

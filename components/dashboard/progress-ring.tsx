@@ -1,4 +1,4 @@
-export function ProgressRing({ value, size = 48 }: { value: number; size?: number }) {
+export function ProgressRing({ value, size = 52 }: { value: number; size?: number }) {
   const radius = (size - 6) / 2;
   const circumference = 2 * Math.PI * radius;
   const safeValue = Math.min(100, Math.max(0, value));
@@ -11,13 +11,13 @@ export function ProgressRing({ value, size = 48 }: { value: number; size?: numbe
       role="img"
       aria-label={`${safeValue}% complete`}
     >
-      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#e2e8f0" strokeWidth={6} />
+      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#d1d7dc" strokeWidth={6} />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={radius}
         fill="none"
-        stroke="#4f46e5"
+        stroke="#a435f0"
         strokeWidth={6}
         strokeLinecap="round"
         strokeDasharray={circumference}
@@ -31,7 +31,7 @@ export function ProgressRing({ value, size = 48 }: { value: number; size?: numbe
         textAnchor="middle"
         fontSize={size / 4}
         fontWeight={700}
-        fill="#1e293b"
+        fill="#1c1d1f"
       >
         {safeValue}%
       </text>

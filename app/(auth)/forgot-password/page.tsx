@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { AuthShell } from '@/components/auth/auth-shell';
 import { ForgotPasswordForm } from '@/components/auth/forgot-password-form';
 
 export const metadata: Metadata = { title: 'Reset password' };
 
 export default function ForgotPasswordPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-slate-50 to-indigo-50/40 px-4 py-12">
+    <AuthShell>
       <ForgotPasswordForm />
-    </main>
+    </AuthShell>
   );
 }

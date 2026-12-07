@@ -50,16 +50,18 @@ export function RegisterForm() {
 
   if (sent) {
     return (
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-soft">
-        <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600">Almost there</p>
-        <h1 className="mt-1 text-2xl font-bold">Check your inbox</h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          We sent a confirmation link to <strong>{form.email}</strong>. Open it to activate your
-          account, then sign in.
+      <div className="w-full max-w-[400px] rounded border border-ink-200 bg-white p-7 text-center sm:p-8">
+        <p className="eyebrow text-emerald-700">Almost there</p>
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+          Check your inbox
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-ink-600">
+          We sent a confirmation link to <strong className="text-ink-900">{form.email}</strong>. Open it
+          to activate your account, then sign in.
         </p>
         <Link
           href="/login"
-          className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="mt-6 inline-block rounded bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
         >
           Back to sign in
         </Link>
@@ -68,11 +70,18 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+    <form
+      onSubmit={submit}
+      className="w-full max-w-[400px] space-y-4 rounded border border-ink-200 bg-white p-7 sm:p-8"
+    >
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">Get started</p>
-        <h1 className="mt-1 text-2xl font-bold">Create your account</h1>
-        <p className="mt-1 text-sm text-slate-600">Free access to every published course.</p>
+        <p className="eyebrow">Get started</p>
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+          Create your account
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+          Free access to every published course.
+        </p>
       </div>
 
       <Field label="Full name" htmlFor="name">
@@ -123,7 +132,7 @@ export function RegisterForm() {
       </Field>
 
       {error && (
-        <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700" role="alert">
+        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
           {error}
         </p>
       )}
@@ -132,9 +141,9 @@ export function RegisterForm() {
         {busy ? 'Creating account…' : 'Create account'}
       </Button>
 
-      <p className="text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-ink-600">
         Already registered?{' '}
-        <Link href="/login" className="font-medium text-indigo-700 underline underline-offset-2">
+        <Link href="/login" className="font-semibold text-brand-700 hover:underline">
           Sign in
         </Link>
       </p>

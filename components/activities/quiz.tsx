@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Term } from '@/lib/types';
 import { generateQuiz } from '@/lib/quiz/generator';
 import { Button } from '@/components/ui/button';
@@ -9,9 +9,10 @@ import { submitAttempt } from '@/lib/attempts-client';
 import { scoreQuiz } from '@/lib/scoring';
 
 export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; courseId: string; count?: number }) {
+  const [mounted, setMounted] = useState(false);
   const questions = useMemo(
-    () => (terms.length >= 4 ? generateQuiz(terms, count) : []),
-    [terms, count],
+    () => (mounted && terms.length >= 4 ? generateQuiz(terms, count) : []),
+    [terms, count, mounted],
   );
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -26,9 +27,13 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   if (terms.length < 4) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
         A quiz needs at least four glossary terms.
       </div>
     );
@@ -82,13 +87,15 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
   if (finished) {
     const correct = finished.answers.filter(Boolean).length;
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600">Quiz complete</p>
-        <h2 className="mt-2 text-4xl font-bold">{finished.score}%</h2>
-        <p className="mt-2 text-slate-600">
+      <div className="mx-auto max-w-2xl rounded border border-ink-200 bg-white p-8 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Quiz complete</p>
+        <h2 className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
+          {finished.score}%
+        </h2>
+        <p className="mt-2 text-ink-600">
           {correct} of {finished.answers.length} correct
         </p>
-        <p className="mt-2 text-sm font-medium text-slate-700">
+        <p className="mt-2 text-sm font-medium text-ink-700">
           {finished.saved
             ? finished.passed
               ? 'Passed. Progress saved.'
@@ -110,16 +117,24 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
     );
   }
 
+  if (!mounted) {
+    return (
+      <div className="mx-auto max-w-2xl rounded border border-ink-200 bg-white p-8 text-center text-sm text-ink-500">
+        Preparing questions…
+      </div>
+    );
+  }
+
   if (!question) return null;
 
   return (
     <div className="mx-auto max-w-2xl">
       <Progress value={index} max={questions.length} label={`Question ${index + 1} of ${questions.length}`} className="mb-6" />
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+      <div className="rounded border border-ink-200 bg-white p-6 sm:p-8">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">
           {question.mode === 'term-to-def' ? 'Term to definition' : 'Definition to term'}
         </p>
-        <h2 className="mt-3 text-xl font-semibold leading-relaxed text-slate-900">{question.prompt}</h2>
+        <h2 className="mt-3 text-xl font-bold leading-relaxed text-ink-900">{question.prompt}</h2>
 
         <div className="mt-6 space-y-2">
           {question.options.map((option, optionIndex) => {
@@ -132,14 +147,14 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
                 type="button"
                 disabled={picked !== null}
                 onClick={() => setPicked(optionIndex)}
-                className={`w-full rounded-xl border-2 p-4 text-left text-sm leading-relaxed transition ${
+                className={`w-full rounded border-2 p-4 text-left text-sm leading-relaxed transition ${
                   isAnswer
                     ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                     : isWrongPick
                       ? 'border-rose-500 bg-rose-50 text-rose-900'
                       : selected
-                        ? 'border-indigo-500 bg-indigo-50'
-                        : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+                        ? 'border-brand-500 bg-brand-50'
+                        : 'border-ink-200 bg-white hover:border-brand-300 hover:bg-ink-50'
                 }`}
               >
                 {option}
@@ -149,7 +164,7 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <p className="text-sm text-slate-500" aria-live="polite">
+          <p className="text-sm text-ink-500" aria-live="polite">
             {picked === null
               ? 'Choose one answer.'
               : picked === question.answerIndex

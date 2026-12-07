@@ -79,10 +79,10 @@ export function SettingsForm({ profile }: { profile: Profile }) {
         <Toast message={toast.message} variant={toast.variant} onClose={() => setToast(null)} />
       )}
 
-      <form onSubmit={saveProfile} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <form onSubmit={saveProfile} className="rounded border border-ink-200 bg-white p-6">
         <div className="mb-5">
-          <h2 className="text-lg font-semibold">Profile</h2>
-          <p className="mt-1 text-sm text-slate-600">This name appears on your certificates.</p>
+          <h2 className="text-lg font-extrabold tracking-tight text-ink-900">Profile</h2>
+          <p className="mt-1 text-sm text-ink-600">This name appears on your certificates.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Full name" htmlFor="full_name" className="sm:col-span-2">
@@ -118,10 +118,10 @@ export function SettingsForm({ profile }: { profile: Profile }) {
         </div>
       </form>
 
-      <form onSubmit={savePassword} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <form onSubmit={savePassword} className="rounded border border-ink-200 bg-white p-6">
         <div className="mb-5">
-          <h2 className="text-lg font-semibold">Password</h2>
-          <p className="mt-1 text-sm text-slate-600">Use at least 8 characters.</p>
+          <h2 className="text-lg font-extrabold tracking-tight text-ink-900">Password</h2>
+          <p className="mt-1 text-sm text-ink-600">Use at least 8 characters.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="New password" htmlFor="new_password">

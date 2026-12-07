@@ -4,10 +4,11 @@ import type { Metadata } from 'next';
 import { requireUser } from '@/lib/auth';
 import { getVisibleCourse } from '@/lib/courses';
 import { REQUIRED_ACTIVITIES } from '@/lib/certificates';
-import { ActivityCard } from '@/components/dashboard/activity-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import type { ActivityType, Progress } from '@/lib/types';
+import { Progress } from '@/components/ui/progress';
+import { Icon } from '@/components/ui/icons';
+import type { ActivityType, Progress as ProgressRow } from '@/lib/types';
 import { pluralize } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -87,11 +88,12 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       .maybeSingle(),
   ]);
 
-  const rows = (progress ?? []) as Progress[];
+  const rows = (progress ?? []) as ProgressRow[];
   const isStaff = ['admin', 'instructor'].includes(profile.role);
   const completedRequired = REQUIRED_ACTIVITIES.filter((activity) =>
     rows.some((row) => row.activity === activity && row.completed),
   );
+  const percent = Math.round((completedRequired.length / REQUIRED_ACTIVITIES.length) * 100);
 
   const scoreFor = (activity: ActivityType) =>
     rows.find((row) => row.activity === activity)?.best_score ?? null;
@@ -99,127 +101,191 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     rows.some((row) => row.activity === activity && row.completed);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <Link href="/courses" className="text-sm font-medium text-indigo-700 hover:underline">
-        ← All courses
-      </Link>
+    <main>
+      <section className="bg-ink-900 text-white">
+        <div className="container-page pb-14 pt-6 lg:pb-28 lg:pt-8">
+          <nav className="flex flex-wrap items-center gap-2 text-xs text-white/55" aria-label="Breadcrumb">
+            <Link href="/courses" className="font-semibold text-white/70 transition hover:text-white">
+              Courses
+            </Link>
+            <Icon name="chevron" className="h-3 w-3" />
+            <span className="truncate text-white/55">{course.title}</span>
+          </nav>
 
-      {isStaff && course.status !== 'published' && (
-        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong>Staff preview.</strong> This course is {course.status} and is not visible to
-          learners until it is published.
-        </div>
-      )}
-
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                  Course
-                </p>
-                <h1 className="mt-1 text-3xl font-bold tracking-tight">{course.title}</h1>
-              </div>
-              <Badge variant={course.status === 'published' ? 'success' : 'warning'}>
-                {course.status}
-              </Badge>
+          {isStaff && course.status !== 'published' && (
+            <div className="mt-5 rounded border border-deal/40 bg-deal/10 px-4 py-3 text-sm text-deal">
+              <strong>Staff preview.</strong> This course is {course.status} and is not visible to
+              learners until it is published.
             </div>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-              {course.description ??
-                'Work through the glossary, then practise with five interactive activities.'}
-            </p>
-            <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-              <div className="flex items-center gap-2">
-                <dt className="text-slate-500">Terms</dt>
-                <dd className="font-semibold text-slate-900">{(terms ?? []).length}</dd>
-              </div>
-              <div className="flex items-center gap-2">
-                <dt className="text-slate-500">Pass mark</dt>
-                <dd className="font-semibold text-slate-900">{course.pass_mark}%</dd>
-              </div>
-              <div className="flex items-center gap-2">
-                <dt className="text-slate-500">Core activities</dt>
-                <dd className="font-semibold text-slate-900">
-                  {completedRequired.length}/{REQUIRED_ACTIVITIES.length} passed
-                </dd>
-              </div>
-            </dl>
+          )}
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-300">Course</p>
+            <Badge variant={course.status === 'published' ? 'success' : 'warning'}>{course.status}</Badge>
           </div>
 
-          <h2 className="mt-8 text-xl font-bold tracking-tight">Activities</h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            {ACTIVITIES.map((activity) => (
-              <ActivityCard
-                key={activity.key}
-                href={`/courses/${course.slug}/${activity.href}`}
-                title={activity.title}
-                description={activity.description}
-                score={scoreFor(activity.key)}
-                completed={completedFor(activity.key)}
-                optional={activity.optional}
-              />
-            ))}
-          </div>
+          <h1 className="mt-2 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
+            {course.title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
+            {course.description ??
+              'Work through the glossary, then practise with five interactive activities.'}
+          </p>
+
+          <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-white/45">Terms</dt>
+              <dd className="mt-0.5 font-bold">{(terms ?? []).length}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-white/45">Pass mark</dt>
+              <dd className="mt-0.5 font-bold tabular-nums">{course.pass_mark}%</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-white/45">
+                Core activities
+              </dt>
+              <dd className="mt-0.5 font-bold tabular-nums">
+                {completedRequired.length}/{REQUIRED_ACTIVITIES.length} passed
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-white/45">Certificate</dt>
+              <dd className="mt-0.5 font-bold">
+                {course.certificate_enabled ? 'Enabled' : 'Not available'}
+              </dd>
+            </div>
+          </dl>
         </div>
+      </section>
 
-        <aside className="space-y-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-semibold text-slate-900">Certificate progress</h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Pass all four core activities to earn a certificate.
-            </p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {REQUIRED_ACTIVITIES.map((activity) => {
-                const done = completedRequired.includes(activity);
+      <div className="container-page pb-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="lg:pt-9">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">Activities</h2>
+                <p className="mt-1 text-sm text-ink-500">
+                  Work through the four core activities to qualify for a certificate. Bonus practice
+                  does not affect eligibility.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-ink-500">
+                {pluralize(rows.length, 'attempt')} recorded
+              </span>
+            </div>
+
+            <div className="mt-4 overflow-hidden rounded border border-ink-200 bg-white">
+              {ACTIVITIES.map((activity, index) => {
+                const score = scoreFor(activity.key);
+                const completed = completedFor(activity.key);
+
                 return (
-                  <li key={activity} className="flex items-center justify-between gap-2">
-                    <span className={done ? 'text-slate-800' : 'text-slate-500'}>
-                      {activity === 'flashcards'
-                        ? 'Flash cards'
-                        : activity.charAt(0).toUpperCase() + activity.slice(1)}
+                  <Link
+                    key={activity.key}
+                    href={`/courses/${course.slug}/${activity.href}`}
+                    className="group flex items-start gap-3 border-b border-ink-100 p-4 transition last:border-0 hover:bg-brand-50/50 sm:gap-4 sm:p-5"
+                  >
+                    <span className="mt-0.5 w-6 shrink-0 text-sm font-extrabold tabular-nums text-ink-300">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    {done ? (
-                      <Badge variant="success">Passed</Badge>
-                    ) : (
-                      <span className="text-xs text-slate-400">Pending</span>
-                    )}
-                  </li>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-base font-bold text-ink-900 group-hover:text-brand-700">
+                          {activity.title}
+                        </h3>
+                        {activity.optional && <Badge variant="outline">Bonus</Badge>}
+                        {completed && <Badge variant="success">Passed</Badge>}
+                        {!completed && score != null && <Badge variant="warning">In progress</Badge>}
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed text-ink-600">{activity.description}</p>
+                      {score != null && (
+                        <p className="mt-1.5 text-xs font-semibold text-ink-500">
+                          Best score <span className="tabular-nums text-ink-900">{score}%</span>
+                        </p>
+                      )}
+                    </div>
+                    <Icon
+                      name="chevron"
+                      className="mt-1 h-4 w-4 shrink-0 text-ink-400 transition group-hover:text-brand-700"
+                    />
+                  </Link>
                 );
               })}
-            </ul>
+            </div>
+          </div>
 
-            {certificate ? (
-              <div className="mt-5 rounded-xl bg-emerald-50 p-4">
-                <p className="text-sm font-semibold text-emerald-900">Certificate issued</p>
-                <p className="mt-1 text-xs text-emerald-800">
-                  Final score {certificate.final_score}% · code {certificate.verify_code}
-                </p>
-                <Link href={`/certificates/${certificate.id}`} className="mt-3 inline-block">
-                  <Button size="sm">View certificate</Button>
-                </Link>
+          <aside className="relative z-10 space-y-4 lg:-mt-28">
+            <div className="rounded border border-ink-200 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-bold text-ink-900">Certificate progress</h2>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                  <Icon name="award" className="h-5 w-5" />
+                </span>
               </div>
-            ) : (
-              <p className="mt-5 rounded-xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
-                {completedRequired.length} of {REQUIRED_ACTIVITIES.length} core activities passed.
-                {course.certificate_enabled
-                  ? ' Keep going — the certificate is issued automatically.'
-                  : ' Certificates are disabled for this course.'}
+              <p className="mt-4 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
+                {percent}%
               </p>
-            )}
-          </div>
+              <Progress value={percent} className="mt-2" label="Core activities passed" />
+              <p className="mt-2 text-xs leading-relaxed text-ink-500">
+                Pass all four core activities to earn a certificate.
+              </p>
 
-          <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-5 text-sm text-indigo-900">
-            <h2 className="font-semibold">How scoring works</h2>
-            <p className="mt-2 text-xs leading-relaxed text-indigo-800">
-              Each activity records your best score. You need {course.pass_mark}% or higher in flash
-              cards, quiz, matching and crossword. Glossary and Adventure are bonus practice.
-            </p>
-            <p className="mt-2 text-xs font-medium text-indigo-700">
-              {pluralize(rows.length, 'attempt')} recorded so far.
-            </p>
-          </div>
-        </aside>
+              <ul className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
+                {REQUIRED_ACTIVITIES.map((activity) => {
+                  const done = completedRequired.includes(activity);
+                  return (
+                    <li key={activity} className="flex items-center justify-between gap-2 py-2.5">
+                      <span className={done ? 'text-sm font-semibold text-ink-900' : 'text-sm text-ink-500'}>
+                        {activity === 'flashcards'
+                          ? 'Flash cards'
+                          : activity.charAt(0).toUpperCase() + activity.slice(1)}
+                      </span>
+                      {done ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800">
+                          <Icon name="check" className="h-3.5 w-3.5" />
+                          Passed
+                        </span>
+                      ) : (
+                        <span className="text-xs font-semibold text-ink-400">Pending</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {certificate ? (
+                <div className="mt-4 rounded border border-emerald-200 bg-emerald-50 p-4">
+                  <p className="text-sm font-bold text-emerald-900">Certificate issued</p>
+                  <p className="mt-1 text-xs text-emerald-800">
+                    Final score {certificate.final_score}% · code {certificate.verify_code}
+                  </p>
+                  <Link href={`/certificates/${certificate.id}`} className="mt-3 inline-block">
+                    <Button size="sm">View certificate</Button>
+                  </Link>
+                </div>
+              ) : (
+                <p className="mt-4 rounded bg-ink-50 p-4 text-xs leading-relaxed text-ink-600">
+                  {completedRequired.length} of {REQUIRED_ACTIVITIES.length} core activities passed.
+                  {course.certificate_enabled
+                    ? ' Keep going — the certificate is issued automatically.'
+                    : ' Certificates are disabled for this course.'}
+                </p>
+              )}
+            </div>
+
+            <div className="rounded border border-ink-200 bg-white p-5">
+              <h2 className="font-bold text-ink-900">How scoring works</h2>
+              <p className="mt-2 text-xs leading-relaxed text-ink-600">
+                Each activity records your best score. You need {course.pass_mark}% or higher in flash
+                cards, quiz, matching and crossword. Glossary and Adventure are bonus practice.
+              </p>
+              <p className="mt-3 text-xs font-semibold text-brand-700">
+                {pluralize(rows.length, 'attempt')} recorded so far.
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
     </main>
   );

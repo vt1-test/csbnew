@@ -36,9 +36,9 @@ export function CrosswordPanel({ courseId }: { courseId: string }) {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="font-semibold text-slate-900">Crossword layout</h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-500">
+    <div className="rounded border border-ink-200 bg-white p-5">
+      <h2 className="font-semibold text-ink-900">Crossword layout</h2>
+      <p className="mt-1 text-xs leading-relaxed text-ink-500">
         Generates a stable 21×21 layout from the terms marked as crossword-eligible and makes it the
         active puzzle.
       </p>

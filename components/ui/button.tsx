@@ -2,17 +2,17 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const variants = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-indigo-300',
-  secondary: 'border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50',
-  ghost: 'text-slate-600 hover:bg-slate-100',
-  danger: 'bg-rose-600 text-white hover:bg-rose-700 disabled:bg-rose-300',
-  dark: 'bg-slate-900 text-white hover:bg-slate-800',
+  primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-brand-300',
+  secondary: 'border border-ink-900 bg-white text-ink-900 hover:bg-ink-50',
+  ghost: 'text-brand-700 hover:bg-brand-50',
+  danger: 'bg-[#b32d0f] text-white hover:bg-[#8f240c] disabled:bg-[#d98a78]',
+  dark: 'bg-ink-900 text-white hover:bg-ink-800',
 };
 
 const sizes = {
   sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-5 py-2.5 text-base',
+  md: 'px-4 py-2.5 text-sm',
+  lg: 'px-5 py-3 text-base',
 };
 
 export function Button({
@@ -27,7 +27,7 @@ export function Button({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex items-center justify-center gap-2 rounded font-bold transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
         sizes[size],
         className,

@@ -91,46 +91,46 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
           aria-label="Search glossary terms"
         />
         <div className="flex items-center gap-2">
-          <span className="text-sm text-slate-500">{filtered.length} shown</span>
+          <span className="text-sm text-ink-500">{filtered.length} shown</span>
           <Button size="sm" onClick={() => setAdding(true)}>
             Add term
           </Button>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded border border-ink-200 bg-white">
         <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-ink-200 bg-ink-50 text-left text-[11px] uppercase tracking-wide text-ink-500">
             <tr>
-              <th className="p-3 font-semibold">#</th>
-              <th className="p-3 font-semibold">Term</th>
-              <th className="p-3 font-semibold">Definition</th>
-              <th className="p-3 font-semibold">Crossword</th>
-              <th className="p-3 font-semibold"></th>
+              <th className="px-4 py-3 font-bold">#</th>
+              <th className="px-4 py-3 font-bold">Term</th>
+              <th className="px-4 py-3 font-bold">Definition</th>
+              <th className="px-4 py-3 font-bold">Crossword</th>
+              <th className="px-4 py-3 font-bold"></th>
             </tr>
           </thead>
           <tbody>
             {filtered.map((term) => (
-              <tr key={term.id} className="border-t border-slate-100 align-top">
-                <td className="p-3 text-slate-400">{term.sort_order}</td>
-                <td className="p-3 font-semibold text-slate-800">{term.term}</td>
-                <td className="max-w-xl p-3 leading-relaxed text-slate-600">{term.definition}</td>
-                <td className="p-3">
+              <tr key={term.id} className="border-t border-ink-100 align-top first:border-t-0 hover:bg-ink-50/60">
+                <td className="px-4 py-3.5 tabular-nums text-ink-400">{term.sort_order}</td>
+                <td className="px-4 py-3.5 font-bold text-ink-900">{term.term}</td>
+                <td className="max-w-xl px-4 py-3.5 leading-relaxed text-ink-600">{term.definition}</td>
+                <td className="px-4 py-3.5">
                   <button
                     type="button"
                     onClick={() => toggleCrossword(term)}
                     disabled={busyId === term.id}
                     aria-pressed={term.crossword_eligible}
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
                       term.crossword_eligible
                         ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                        : 'bg-ink-100 text-ink-500 hover:bg-ink-200'
                     }`}
                   >
                     {term.crossword_eligible ? 'Eligible' : 'Excluded'}
                   </button>
                 </td>
-                <td className="whitespace-nowrap p-3 text-right">
+                <td className="whitespace-nowrap px-4 py-3.5 text-right">
                   <Button variant="ghost" size="sm" onClick={() => setEditing(term)}>
                     Edit
                   </Button>
@@ -148,7 +148,7 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} className="p-8 text-center text-sm text-slate-500">
+                <td colSpan={5} className="p-8 text-center text-sm text-ink-500">
                   {terms.length === 0 ? 'No terms yet. Add one or import a CSV.' : 'No terms match your search.'}
                 </td>
               </tr>

@@ -47,7 +47,7 @@ export function Dialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-ink-950/50 backdrop-blur-sm"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -59,17 +59,17 @@ export function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl',
+          'relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded border border-ink-200 bg-white shadow-soft',
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-5">
+        <div className="flex items-start justify-between gap-4 border-b border-ink-100 p-5">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+            <h2 id={titleId} className="text-lg font-semibold text-ink-900">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-slate-600">
+              <p id={descriptionId} className="mt-1 text-sm text-ink-600">
                 {description}
               </p>
             )}
@@ -77,7 +77,7 @@ export function Dialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
             aria-label="Close dialog"
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -86,7 +86,7 @@ export function Dialog({
           </button>
         </div>
         <div className="p-5">{children}</div>
-        {footer && <div className="border-t border-slate-100 p-5">{footer}</div>}
+        {footer && <div className="border-t border-ink-100 p-5">{footer}</div>}
       </div>
     </div>
   );

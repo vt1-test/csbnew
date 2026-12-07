@@ -31,33 +31,33 @@ export function RecentAttempts({
   emptyMessage?: string;
 }) {
   if (attempts.length === 0) {
-    return <p className="rounded-xl border border-dashed border-slate-200 p-6 text-sm text-slate-500">{emptyMessage}</p>;
+    return <p className="rounded border border-dashed border-ink-200 p-6 text-sm text-ink-500">{emptyMessage}</p>;
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded border border-ink-200 bg-white">
       <table className="w-full min-w-[560px] text-sm">
-        <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+        <thead className="border-b border-ink-200 bg-ink-50 text-left text-[11px] uppercase tracking-wide text-ink-500">
           <tr>
-            {showLearner && <th className="p-3 font-semibold">Learner</th>}
-            <th className="p-3 font-semibold">Course</th>
-            <th className="p-3 font-semibold">Activity</th>
-            <th className="p-3 font-semibold">Score</th>
-            <th className="p-3 font-semibold">When</th>
+            {showLearner && <th className="px-4 py-3 font-bold">Learner</th>}
+            <th className="px-4 py-3 font-bold">Course</th>
+            <th className="px-4 py-3 font-bold">Activity</th>
+            <th className="px-4 py-3 font-bold">Score</th>
+            <th className="px-4 py-3 font-bold">When</th>
           </tr>
         </thead>
         <tbody>
           {attempts.map((attempt) => (
-            <tr key={attempt.id} className="border-t border-slate-100">
+            <tr key={attempt.id} className="border-t border-ink-100 first:border-t-0 hover:bg-ink-50/60">
               {showLearner && (
-                <td className="p-3 text-slate-700">{attempt.profiles?.full_name ?? '—'}</td>
+                <td className="px-4 py-3 text-ink-700">{attempt.profiles?.full_name ?? '—'}</td>
               )}
-              <td className="p-3 text-slate-700">{attempt.courses?.title ?? '—'}</td>
-              <td className="p-3 text-slate-600">{activityLabel[attempt.activity]}</td>
-              <td className="p-3">
+              <td className="px-4 py-3 font-semibold text-ink-900">{attempt.courses?.title ?? '—'}</td>
+              <td className="px-4 py-3 text-ink-600">{activityLabel[attempt.activity]}</td>
+              <td className="px-4 py-3">
                 <Badge variant={attempt.passed ? 'success' : 'warning'}>{attempt.score}%</Badge>
               </td>
-              <td className="p-3 text-slate-500">{formatDateTime(attempt.completed_at)}</td>
+              <td className="whitespace-nowrap px-4 py-3 text-ink-500">{formatDateTime(attempt.completed_at)}</td>
             </tr>
           ))}
         </tbody>

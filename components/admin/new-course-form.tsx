@@ -53,7 +53,7 @@ export function NewCourseForm() {
   };
 
   return (
-    <form onSubmit={submit} className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form onSubmit={submit} className="max-w-2xl rounded border border-ink-200 bg-white p-6">
       {toast && (
         <Toast message={toast.message} variant={toast.variant} onClose={() => setToast(null)} />
       )}
@@ -110,7 +110,7 @@ export function NewCourseForm() {
               id="status"
               value={form.status}
               onChange={(event) => setForm({ ...form, status: event.target.value as CourseStatus })}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="w-full rounded border border-ink-300 bg-white px-3 py-2 text-sm"
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -119,12 +119,12 @@ export function NewCourseForm() {
           </Field>
         </div>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
+        <label className="flex items-center gap-2 text-sm font-medium text-ink-700">
           <input
             type="checkbox"
             checked={form.certificate_enabled}
             onChange={(event) => setForm({ ...form, certificate_enabled: event.target.checked })}
-            className="h-4 w-4 rounded border-slate-300"
+            className="h-4 w-4 rounded border-ink-300"
           />
           Issue certificates
         </label>

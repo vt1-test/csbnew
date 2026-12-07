@@ -27,15 +27,22 @@ export function ForgotPasswordForm() {
   };
 
   return (
-    <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+    <form
+      onSubmit={submit}
+      className="w-full max-w-[400px] space-y-5 rounded border border-ink-200 bg-white p-7 sm:p-8"
+    >
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">Account help</p>
-        <h1 className="mt-1 text-2xl font-bold">Reset password</h1>
-        <p className="mt-1 text-sm text-slate-600">We will email you a secure link to choose a new password.</p>
+        <p className="eyebrow">Account help</p>
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+          Reset password
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+          We will email you a secure link to choose a new password.
+        </p>
       </div>
 
       {state === 'sent' ? (
-        <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
+        <p className="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900" role="status">
           If an account exists for <strong>{email}</strong>, a reset link is on its way.
         </p>
       ) : (
@@ -52,7 +59,7 @@ export function ForgotPasswordForm() {
             />
           </Field>
           {state === 'error' && (
-            <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700" role="alert">
+            <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
               {message}
             </p>
           )}
@@ -63,7 +70,7 @@ export function ForgotPasswordForm() {
       )}
 
       <p className="text-center text-sm">
-        <Link href="/login" className="font-medium text-indigo-700 underline underline-offset-2">
+        <Link href="/login" className="font-semibold text-brand-700 hover:underline">
           Back to sign in
         </Link>
       </p>

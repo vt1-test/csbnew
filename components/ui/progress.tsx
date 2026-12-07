@@ -16,13 +16,13 @@ export function Progress({
   return (
     <div className={cn('w-full', className)}>
       {label && (
-        <div className="mb-1 flex items-center justify-between text-xs text-slate-500">
+        <div className="mb-1 flex items-center justify-between text-xs font-medium text-ink-500">
           <span>{label}</span>
-          <span>{Math.round(percent)}%</span>
+          <span className="tabular-nums">{Math.round(percent)}%</span>
         </div>
       )}
       <div
-        className="h-2 overflow-hidden rounded-full bg-slate-200"
+        className="h-2 overflow-hidden rounded-full bg-ink-100"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={max}
@@ -30,7 +30,7 @@ export function Progress({
         aria-label={label ?? 'Progress'}
       >
         <div
-          className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+          className="h-full rounded-full bg-brand-600 transition-all duration-300"
           style={{ width: `${percent}%` }}
         />
       </div>

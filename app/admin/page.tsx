@@ -73,26 +73,24 @@ export default async function AdminOverviewPage() {
     <main className="px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-600">
-            Staff console
-          </p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
+          <p className="eyebrow">Staff console</p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
             Welcome, {profile.full_name?.split(' ')[0] ?? 'team'}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-ink-600">
             Course health, learner activity and quick actions in one place.
           </p>
         </div>
         <div className="flex gap-2">
           <Link
             href="/admin/courses"
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded border border-ink-900 bg-white px-4 py-2.5 text-sm font-bold text-ink-900 transition hover:bg-ink-50"
           >
             Manage courses
           </Link>
           <Link
             href="/admin/courses/new"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded bg-brand-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
           >
             New course
           </Link>
@@ -106,8 +104,8 @@ export default async function AdminOverviewPage() {
       <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <section>
           <div className="flex items-end justify-between gap-3">
-            <h2 className="text-lg font-bold text-slate-900">Recent attempts</h2>
-            <span className="text-xs text-slate-500">Latest 10 across all learners</span>
+            <h2 className="text-lg font-extrabold tracking-tight text-ink-900">Recent attempts</h2>
+            <span className="text-xs font-semibold text-ink-500">Latest 10 across all learners</span>
           </div>
           <div className="mt-3">
             <RecentAttempts
@@ -119,8 +117,8 @@ export default async function AdminOverviewPage() {
         </section>
 
         <section className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-semibold text-slate-900">Attempts by activity</h2>
+          <div className="rounded border border-ink-200 bg-white p-5">
+            <h2 className="font-bold text-ink-900">Attempts by activity</h2>
             {stats?.by_activity ? (
               <ul className="mt-4 space-y-3">
                 {ACTIVITY_ORDER.map((activity) => {
@@ -128,14 +126,14 @@ export default async function AdminOverviewPage() {
                   return (
                     <li key={activity}>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium capitalize text-slate-700">
+                        <span className="font-semibold capitalize text-ink-700">
                           {activity === 'flashcards' ? 'Flash cards' : activity}
                         </span>
-                        <span className="text-slate-500">{value}</span>
+                        <span className="tabular-nums text-ink-500">{value}</span>
                       </div>
-                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-100">
                         <div
-                          className="h-full rounded-full bg-indigo-500"
+                          className="h-full rounded-full bg-brand-600"
                           style={{ width: `${Math.round((value / maxActivity) * 100)}%` }}
                         />
                       </div>
@@ -144,28 +142,28 @@ export default async function AdminOverviewPage() {
                 })}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-slate-500">No attempt data yet.</p>
+              <p className="mt-3 text-sm text-ink-500">No attempt data yet.</p>
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-semibold text-slate-900">Courses</h2>
+          <div className="rounded border border-ink-200 bg-white p-5">
+            <h2 className="font-bold text-ink-900">Courses</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {((courses ?? []) as { id: string; title: string; status: string }[]).map((course) => (
                 <li key={course.id} className="flex items-center justify-between gap-2">
                   <Link
                     href={`/admin/courses/${course.id}`}
-                    className="truncate font-medium text-indigo-700 hover:underline"
+                    className="truncate font-semibold text-brand-700 hover:underline"
                   >
                     {course.title}
                   </Link>
-                  <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600">
+                  <span className="shrink-0 rounded bg-ink-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-600">
                     {course.status}
                   </span>
                 </li>
               ))}
               {(courses ?? []).length === 0 && (
-                <li className="text-sm text-slate-500">No courses yet.</li>
+                <li className="text-sm text-ink-500">No courses yet.</li>
               )}
             </ul>
           </div>

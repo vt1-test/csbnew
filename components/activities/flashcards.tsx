@@ -24,7 +24,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
 
   if (terms.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
         This course does not have any glossary terms yet.
       </div>
     );
@@ -104,13 +104,13 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
 
   if (summary) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600">Deck complete</p>
-        <h2 className="mt-2 text-3xl font-bold">
+      <div className="mx-auto max-w-xl rounded border border-ink-200 bg-white p-8 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Deck complete</p>
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
           You knew {summary.correct} of {summary.total}
         </h2>
-        <p className="mt-2 text-lg font-semibold text-slate-700">Score {summary.score}%</p>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-lg font-bold text-ink-700">Score {summary.score}%</p>
+        <p className="mt-2 text-sm text-ink-600">
           {summary.saved
             ? summary.passed
               ? 'Passed. Progress saved.'
@@ -134,7 +134,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
 
   return (
     <div className="mx-auto max-w-xl">
-      <div className="mb-4 flex items-center justify-between text-sm text-slate-500">
+      <div className="mb-4 flex items-center justify-between text-sm text-ink-500">
         <span>
           Card {index + 1} of {terms.length}
         </span>
@@ -145,7 +145,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
       <button
         type="button"
         onClick={() => setFlipped((value) => !value)}
-        className="w-full rounded-2xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4"
+        className="w-full rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4"
         aria-label={flipped ? 'Show term' : 'Show definition'}
         aria-pressed={flipped}
       >
@@ -155,14 +155,16 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
               flipped ? '[transform:rotateY(180deg)]' : ''
             }`}
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-8 text-center text-white [backface-visibility:hidden]">
-              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-200">
+            <div className="absolute inset-0 flex flex-col items-center justify-center rounded bg-brand-700 p-8 text-center text-white [backface-visibility:hidden]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-200">
                 Term
               </span>
-              <span className="mt-3 text-2xl font-bold sm:text-3xl">{term.term}</span>
-              <span className="mt-6 text-xs text-indigo-200">Click to reveal the definition</span>
+              <span className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                {term.term}
+              </span>
+              <span className="mt-6 text-xs text-brand-200">Click to reveal the definition</span>
             </div>
-            <div className="absolute inset-0 flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-center text-lg leading-relaxed text-slate-800 shadow [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="absolute inset-0 flex items-center justify-center rounded border border-ink-200 bg-white p-8 text-center text-lg leading-relaxed text-ink-800 [backface-visibility:hidden] [transform:rotateY(180deg)]">
               {term.definition}
             </div>
           </div>

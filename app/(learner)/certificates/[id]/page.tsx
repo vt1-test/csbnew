@@ -3,10 +3,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { requireUser } from '@/lib/auth';
 import { CertificateActions } from '@/components/certificates/certificate-actions';
-import {
-  certificatePdfPath,
-  certificateVerifyUrl,
-} from '@/lib/certificates';
+import { certificatePdfPath, certificateVerifyUrl } from '@/lib/certificates';
+import { Icon } from '@/components/ui/icons';
 import type { Course } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 
@@ -40,69 +38,83 @@ export default async function CertificateDetailPage({
   const verifyUrl = certificateVerifyUrl(certificate.verify_code);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <main className="container-page py-8">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link href="/certificates" className="text-sm font-medium text-indigo-700 hover:underline">
-            ← Back to certificates
+          <Link
+            href="/certificates"
+            className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline"
+          >
+            <Icon name="chevron" className="h-3.5 w-3.5 rotate-180" />
+            Back to certificates
           </Link>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight">Your certificate</h1>
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-ink-900">Your certificate</h1>
         </div>
         <CertificateActions verifyUrl={verifyUrl} />
       </div>
 
-      <div className="mt-6 rounded-3xl border-[6px] border-indigo-700 bg-white p-2 shadow-xl print:border-4 print:shadow-none">
-        <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white via-indigo-50/30 to-white px-6 py-12 text-center sm:px-12">
-          <p className="text-sm font-bold uppercase tracking-[0.35em] text-indigo-700">SkillForge</p>
-          <p className="mt-6 font-serif text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Certificate of Completion
+      <div className="mx-auto mt-6 max-w-4xl border border-ink-200 bg-white p-2 shadow-soft print:border-0 print:p-0 print:shadow-none">
+        <div className="border-[3px] border-brand-700 px-6 py-11 text-center sm:px-12 sm:py-14">
+          <div className="flex items-center justify-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded bg-brand-600 text-white">
+              <Icon name="award" className="h-5 w-5" />
+            </span>
+            <span className="text-xl font-extrabold tracking-tight text-ink-900">SkillForge</span>
+          </div>
+
+          <p className="mt-8 text-[11px] font-bold uppercase tracking-[0.32em] text-brand-700">
+            Certificate of completion
           </p>
-          <p className="mt-8 text-sm text-slate-500">This certifies that</p>
-          <p className="mt-2 font-serif text-3xl font-bold text-indigo-800 sm:text-4xl">
+          <p className="mt-5 text-sm text-ink-500">This certifies that</p>
+          <p className="mt-1 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
             {profile.full_name ?? profile.email}
           </p>
-          <p className="mt-6 text-base text-slate-700">has successfully completed</p>
-          <p className="mt-1 text-xl font-semibold text-slate-900">
+          <p className="mt-5 text-sm text-ink-500">has successfully completed</p>
+          <p className="mt-1 text-xl font-bold text-brand-800 sm:text-2xl">
             {typedCourse?.title ?? 'the course'}
           </p>
 
-          <div className="mx-auto mt-10 grid max-w-xl grid-cols-1 gap-6 border-t border-slate-200 pt-6 text-sm sm:grid-cols-3">
+          <div className="mx-auto mt-9 grid max-w-xl grid-cols-1 gap-5 border-t border-ink-200 pt-6 text-sm sm:grid-cols-3">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Final score</p>
-              <p className="mt-1 text-lg font-bold text-slate-900">{certificate.final_score}%</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500">Final score</p>
+              <p className="mt-1 text-lg font-extrabold tabular-nums text-ink-900">
+                {certificate.final_score}%
+              </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Issued</p>
-              <p className="mt-1 text-lg font-bold text-slate-900">{formatDate(certificate.issued_at)}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500">Issued</p>
+              <p className="mt-1 text-lg font-bold text-ink-900">{formatDate(certificate.issued_at)}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Verify code</p>
-              <p className="mt-1 font-mono text-sm font-bold text-slate-900">{certificate.verify_code}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500">
+                Verify code
+              </p>
+              <p className="mt-1 font-mono text-sm font-bold text-ink-900">{certificate.verify_code}</p>
             </div>
           </div>
 
-          <p className="mt-8 text-xs text-slate-500">
+          <p className="mt-8 text-xs text-ink-500">
             Verify this certificate at{' '}
-            <span className="font-medium text-slate-700">{verifyUrl}</span>
+            <span className="font-semibold text-ink-700">{verifyUrl}</span>
           </p>
         </div>
       </div>
 
-      <div className="no-print mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
-        <p className="text-slate-600">
+      <div className="no-print mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded border border-ink-200 bg-white p-5 text-sm">
+        <p className="text-ink-600">
           Share the public verification page so an employer can confirm this result.
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link
             href={certificateVerifyUrl(certificate.verify_code)}
             target="_blank"
-            className="rounded-lg border border-indigo-200 px-4 py-2 font-semibold text-indigo-700 hover:bg-indigo-50"
+            className="rounded border border-ink-900 px-4 py-2 font-bold text-ink-900 transition hover:bg-ink-50"
           >
             Open verification page
           </Link>
           <a
             href={certificatePdfPath(certificate.id)}
-            className="rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-800"
+            className="rounded bg-ink-900 px-4 py-2 font-bold text-white transition hover:bg-ink-800"
           >
             Download PDF
           </a>

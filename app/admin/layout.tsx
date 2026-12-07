@@ -16,50 +16,50 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   nav.push({ href: '/admin/settings', label: 'Settings' });
 
   return (
-    <div className="min-h-screen bg-slate-100 lg:flex">
+    <div className="min-h-screen bg-ink-50 lg:flex">
       <AdminSidebar role={profile.role} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-ink-200 bg-white">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
-            <Link href="/admin" className="text-sm font-extrabold tracking-tight text-slate-900 lg:hidden">
+            <Link href="/admin" className="text-sm font-extrabold tracking-tight text-ink-900 lg:hidden">
               SkillForge Admin
             </Link>
-            <span className="hidden rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white lg:inline-flex">
+            <span className="hidden rounded bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700 lg:inline-flex">
               {profile.role === 'admin' ? 'Administrator' : 'Instructor'}
             </span>
 
-            <div className="ml-auto flex items-center gap-3">
+            <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-semibold leading-tight text-slate-900">
+                <p className="text-sm font-bold leading-tight text-ink-900">
                   {profile.full_name ?? profile.email}
                 </p>
-                <p className="text-xs text-slate-500">{profile.email}</p>
+                <p className="text-[11px] leading-tight text-ink-500">{profile.email}</p>
               </div>
               <span
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-amber-400"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-sm font-extrabold text-brand-700"
                 aria-hidden="true"
               >
                 {initials(profile.full_name, profile.email)}
               </span>
               <Link
                 href="/dashboard"
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded border border-ink-300 px-3 py-1.5 text-xs font-bold text-ink-700 transition hover:border-ink-900 hover:text-ink-900"
               >
                 Learner view
               </Link>
-              <SignOutButton />
+              <SignOutButton className="px-2 text-xs" />
             </div>
           </div>
 
           <nav
-            className="flex gap-1 overflow-x-auto border-t border-slate-100 px-3 py-2 lg:hidden"
+            className="flex gap-1 overflow-x-auto border-t border-ink-100 px-3 py-1.5 lg:hidden"
             aria-label="Admin mobile navigation"
           >
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                className="whitespace-nowrap px-3 py-1.5 text-sm font-semibold text-ink-600 transition hover:text-brand-700"
               >
                 {item.label}
               </Link>

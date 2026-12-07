@@ -58,11 +58,18 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+    <form
+      onSubmit={submit}
+      className="w-full max-w-[400px] space-y-5 rounded border border-ink-200 bg-white p-7 sm:p-8"
+    >
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">Welcome back</p>
-        <h1 className="mt-1 text-2xl font-bold">Sign in to SkillForge</h1>
-        <p className="mt-1 text-sm text-slate-600">Continue your course and track your progress.</p>
+        <p className="eyebrow">Welcome back</p>
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+          Sign in to SkillForge
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+          Continue your course and track your progress.
+        </p>
       </div>
 
       <Field label="Email" htmlFor="email">
@@ -90,7 +97,7 @@ export function LoginForm() {
       </Field>
 
       {error && (
-        <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700" role="alert">
+        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
           {error}
         </p>
       )}
@@ -99,16 +106,37 @@ export function LoginForm() {
         {busy ? 'Signing in…' : 'Sign in'}
       </Button>
 
+      <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-ink-400">
+        <span className="h-px flex-1 bg-ink-200" />
+        or
+        <span className="h-px flex-1 bg-ink-200" />
+      </div>
+
       <Button type="button" variant="secondary" className="w-full" onClick={google} disabled={busy}>
+        <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+          <path
+            fill="#4285F4"
+            d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.3v3.1A12 12 0 0 0 12 24Z"
+          />
+          <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1Z" />
+          <path
+            fill="#EA4335"
+            d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.3 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"
+          />
+        </svg>
         Continue with Google
       </Button>
 
-      <p className="text-center text-sm text-slate-600">
-        <Link href="/forgot-password" className="font-medium text-indigo-700 underline underline-offset-2">
+      <p className="text-center text-sm text-ink-600">
+        <Link href="/forgot-password" className="font-semibold text-brand-700 hover:underline">
           Forgot password?
         </Link>
-        <span className="mx-1 text-slate-300">·</span>
-        <Link href="/register" className="font-medium text-indigo-700 underline underline-offset-2">
+        <span className="mx-2 text-ink-300">·</span>
+        <Link href="/register" className="font-semibold text-brand-700 hover:underline">
           Create account
         </Link>
       </p>

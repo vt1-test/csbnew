@@ -2,24 +2,19 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn('rounded-2xl border border-slate-200 bg-white shadow-sm', className)}
-      {...props}
-    />
-  );
+  return <div className={cn('rounded border border-ink-200 bg-white', className)} {...props} />;
 }
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('border-b border-slate-100 p-5', className)} {...props} />;
+  return <div className={cn('border-b border-ink-200 p-5', className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 className={cn('text-lg font-semibold text-slate-900', className)} {...props} />;
+  return <h2 className={cn('text-lg font-bold text-ink-900', className)} {...props} />;
 }
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('mt-1 text-sm text-slate-600', className)} {...props} />;
+  return <p className={cn('mt-1 text-sm text-ink-500', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -27,5 +22,5 @@ export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivEleme
 }
 
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('border-t border-slate-100 p-5', className)} {...props} />;
+  return <div className={cn('border-t border-ink-200 p-5', className)} {...props} />;
 }

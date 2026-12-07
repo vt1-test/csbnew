@@ -2,12 +2,12 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const variants = {
-  default: 'bg-slate-100 text-slate-700',
-  success: 'bg-emerald-100 text-emerald-800',
-  warning: 'bg-amber-100 text-amber-800',
-  danger: 'bg-rose-100 text-rose-800',
-  info: 'bg-indigo-100 text-indigo-800',
-  outline: 'border border-slate-200 bg-white text-slate-600',
+  default: 'bg-ink-100 text-ink-700',
+  success: 'bg-emerald-50 text-emerald-800',
+  warning: 'bg-deal text-[#3d3c0a]',
+  danger: 'bg-red-50 text-red-700',
+  info: 'bg-brand-50 text-brand-800',
+  outline: 'border border-ink-300 bg-white text-ink-700',
 };
 
 export function Badge({
@@ -18,7 +18,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
+        'inline-flex items-center rounded px-2 py-0.5 text-xs font-bold',
         variants[variant],
         className,
       )}

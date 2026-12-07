@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Term } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -17,8 +17,9 @@ export default function Matching({
   courseId: string;
   size?: number;
 }) {
-  const subset = useMemo(() => shuffle(terms).slice(0, size), [terms, size]);
-  const definitions = useMemo(() => shuffle(subset), [subset]);
+  const [mounted, setMounted] = useState(false);
+  const subset = useMemo(() => (mounted ? shuffle(terms).slice(0, size) : []), [terms, size, mounted]);
+  const definitions = useMemo(() => (mounted ? shuffle(subset) : []), [subset, mounted]);
   const [selectedTerm, setSelectedTerm] = useState<string | null>(null);
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [wrongFlash, setWrongFlash] = useState<string | null>(null);
@@ -28,10 +29,22 @@ export default function Matching({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ score: number; passed?: boolean; saved: boolean } | null>(null);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   if (terms.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
         This course does not have any glossary terms yet.
+      </div>
+    );
+  }
+
+  if (!mounted) {
+    return (
+      <div className="rounded border border-ink-200 bg-white p-8 text-center text-sm text-ink-500">
+        Preparing pairs…
       </div>
     );
   }
@@ -84,13 +97,15 @@ export default function Matching({
 
   if (result) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600">Round complete</p>
-        <h2 className="mt-2 text-4xl font-bold">{result.score}%</h2>
-        <p className="mt-2 text-slate-600">
+      <div className="mx-auto max-w-xl rounded border border-ink-200 bg-white p-8 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Round complete</p>
+        <h2 className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
+          {result.score}%
+        </h2>
+        <p className="mt-2 text-ink-600">
           {misses} {misses === 1 ? 'miss' : 'misses'} · {subset.length} pairs matched
         </p>
-        <p className="mt-2 text-sm font-medium text-slate-700">
+        <p className="mt-2 text-sm font-medium text-ink-700">
           {result.saved
             ? result.passed
               ? 'Passed. Progress saved.'
@@ -114,11 +129,11 @@ export default function Matching({
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-600">
         <span>
           Match each term to its definition. {matched} of {subset.length} matched.
         </span>
-        <span className="font-medium text-rose-600">{misses} misses</span>
+        <span className="font-bold text-rose-600">{misses} misses</span>
       </div>
       <Progress value={matched} max={subset.length} className="mb-6" />
 
@@ -133,12 +148,12 @@ export default function Matching({
                 type="button"
                 disabled={isMatched || busy}
                 onClick={() => setSelectedTerm(term.id)}
-                className={`w-full rounded-xl border-2 p-3.5 text-left text-sm font-semibold transition ${
+                className={`w-full rounded border-2 p-3.5 text-left text-sm font-bold transition ${
                   isMatched
                     ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
                     : isSelected
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-900'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-300'
+                      ? 'border-brand-500 bg-brand-50 text-brand-900'
+                      : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300'
                 }`}
               >
                 {term.term}
@@ -156,12 +171,12 @@ export default function Matching({
                 type="button"
                 disabled={isMatched || !selectedTerm || busy}
                 onClick={() => pickDefinition(definition.id)}
-                className={`w-full rounded-xl border-2 p-3.5 text-left text-sm leading-relaxed transition ${
+                className={`w-full rounded border-2 p-3.5 text-left text-sm leading-relaxed transition ${
                   isMatched
                     ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
                     : wrongFlash === definition.id
                       ? 'border-rose-500 bg-rose-50 text-rose-900'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300'
+                      : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
                 }`}
               >
                 {definition.definition}

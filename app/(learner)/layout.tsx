@@ -7,7 +7,7 @@ export default async function LearnerLayout({ children }: { children: React.Reac
   const isStaff = ['admin', 'instructor'].includes(profile.role);
 
   return (
-    <div className="min-h-screen bg-slate-50 lg:flex">
+    <div className="min-h-screen bg-ink-50 lg:flex">
       <AppSidebar isStaff={isStaff} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar profile={profile} />

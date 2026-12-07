@@ -43,18 +43,18 @@ export function CourseForm({ course }: { course: Course }) {
   };
 
   return (
-    <form onSubmit={save} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form onSubmit={save} className="rounded border border-ink-200 bg-white p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Course settings</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Public URL: <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">/courses/{course.slug}</code>
+          <h2 className="text-lg font-extrabold tracking-tight text-ink-900">Course settings</h2>
+          <p className="mt-1 text-sm text-ink-600">
+            Public URL: <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">/courses/{course.slug}</code>
           </p>
         </div>
         {course.status === 'published' && (
           <Link
             href={`/courses/${course.slug}`}
-            className="rounded-lg border border-indigo-200 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+            className="rounded border border-brand-200 px-3 py-1.5 text-sm font-bold text-brand-700 hover:bg-brand-50"
           >
             View course
           </Link>
@@ -89,7 +89,7 @@ export function CourseForm({ course }: { course: Course }) {
             id="course_status"
             value={form.status}
             onChange={(event) => setForm({ ...form, status: event.target.value as Course['status'] })}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="w-full rounded border border-ink-300 bg-white px-3 py-2 text-sm"
           >
             <option value="draft">Draft</option>
             <option value="published">Published</option>
@@ -109,12 +109,12 @@ export function CourseForm({ course }: { course: Course }) {
           />
         </Field>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-700 md:col-span-2">
+        <label className="flex items-center gap-2 text-sm font-medium text-ink-700 md:col-span-2">
           <input
             type="checkbox"
             checked={form.certificate_enabled}
             onChange={(event) => setForm({ ...form, certificate_enabled: event.target.checked })}
-            className="h-4 w-4 rounded border-slate-300"
+            className="h-4 w-4 rounded border-ink-300"
           />
           Issue certificates when all four core activities are passed
         </label>
