@@ -6,6 +6,8 @@ const OUT = 'test-results/visual';
 const EMAIL = process.env.E2E_LEARNER_EMAIL;
 const PASSWORD = process.env.E2E_LEARNER_PASSWORD;
 const signedIn = Boolean(EMAIL && PASSWORD);
+const THEME = process.env.VISUAL_THEME === 'dark' ? 'dark' : 'light';
+const SUFFIX = THEME === 'dark' ? '-dark' : '';
 
 if (!signedIn) {
   console.warn('E2E_LEARNER_EMAIL and E2E_LEARNER_PASSWORD are not set; skipping signed-in captures.');
@@ -25,12 +27,26 @@ async function capture(context, name, path, { fullPage = false } = {}) {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`${BASE}${path}`, { waitUntil: 'load' });
   await page.waitForTimeout(600);
-  await page.screenshot({ path: `${OUT}/${name}.png`, fullPage });
-  results.push({ name, path, title: await page.title(), errors });
+  await page.screenshot({ path: `${OUT}/${name}${SUFFIX}.png`, fullPage });
+  results.push({ name: `${name}${SUFFIX}`, path, theme: THEME, title: await page.title(), errors });
   await page.close();
 }
 
-const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+async function makeContext(options) {
+  const context = await browser.newContext({ ...options, colorScheme: THEME });
+  if (THEME === 'dark') {
+    await context.addInitScript(() => {
+      try {
+        window.localStorage.setItem('theme', 'dark');
+      } catch {
+        // Ignore storage failures in non-page contexts.
+      }
+    });
+  }
+  return context;
+}
+
+const desktop = await makeContext({ viewport: { width: 1440, height: 900 } });
 await capture(desktop, 'landing-1440', '/', { fullPage: true });
 await capture(desktop, 'login-1440', '/login');
 await capture(desktop, 'verify-1440', '/verify/NOT-A-CODE');
@@ -65,7 +81,7 @@ if (signedIn) {
   }
 }
 
-const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+const mobile = await makeContext({ viewport: { width: 390, height: 844 }, isMobile: true });
 await capture(mobile, 'landing-390', '/', { fullPage: true });
 await capture(mobile, 'login-390', '/login');
 
@@ -82,6 +98,10 @@ if (signedIn) {
     ['dashboard-390', '/dashboard', true],
     ['courses-390', '/courses', true],
     ['course-390', '/courses/workplace-communication', true],
+    ['quiz-390', '/courses/workplace-communication/quiz', false],
+    ['verify-390', '/verify/NOT-A-CODE', false],
+    ['admin-390', '/admin', true],
+    ['admin-courses-390', '/admin/courses', true],
   ]) {
     await capture(mobile, name, path, { fullPage });
   }

@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="container-page flex h-16 items-center gap-6">
         <Link href="/" aria-label="SkillForge home" className="shrink-0">
           <Logo />
@@ -19,7 +20,7 @@ export function SiteHeader() {
             <Link
               key={href}
               href={href}
-              className="px-3 py-2 text-sm font-medium text-ink-700 transition hover:text-brand-700"
+              className="px-3 py-2 text-sm font-medium text-body-soft transition hover:text-accent"
             >
               {label}
             </Link>
@@ -27,9 +28,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <ThemeToggle />
           <Link
             href="/login"
-            className="hidden px-3 py-2 text-sm font-semibold text-ink-900 transition hover:text-brand-700 sm:block"
+            className="hidden px-3 py-2 text-sm font-semibold text-body transition hover:text-accent sm:block"
           >
             Sign in
           </Link>

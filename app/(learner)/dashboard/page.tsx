@@ -61,20 +61,20 @@ export default async function DashboardPage() {
 
   return (
     <main>
-      <div className="border-b border-ink-200 bg-white">
+      <div className="border-b border-line bg-surface">
         <div className="container-page flex flex-wrap items-end justify-between gap-4 py-8">
           <div>
             <p className="eyebrow">My learning</p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[34px]">
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-body sm:text-[34px]">
               Welcome back, {firstName}
             </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-600">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
               Keep the streak going — every activity is generated from the same glossary.
             </p>
           </div>
           <Link
             href="/courses"
-            className="rounded border border-ink-900 bg-white px-4 py-2.5 text-sm font-bold text-ink-900 transition hover:bg-ink-50"
+            className="rounded border border-body bg-surface px-4 py-2.5 text-sm font-bold text-body transition hover:bg-canvas"
           >
             Browse courses
           </Link>
@@ -92,27 +92,27 @@ export default async function DashboardPage() {
         <section>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold tracking-tight text-ink-900">Continue learning</h2>
-              <p className="mt-1 text-sm text-ink-500">
+              <h2 className="text-xl font-extrabold tracking-tight text-body">Continue learning</h2>
+              <p className="mt-1 text-sm text-muted">
                 {enrolledCourses.length > 0
                   ? 'Pick up where you left off.'
                   : 'Start a course to see it here.'}
               </p>
             </div>
             {enrolledCourses.length > 0 && (
-              <Link href="/courses" className="shrink-0 text-sm font-bold text-brand-700 hover:underline">
+              <Link href="/courses" className="shrink-0 text-sm font-bold text-accent hover:underline">
                 All courses
               </Link>
             )}
           </div>
 
           {enrolledCourses.length === 0 ? (
-            <div className="mt-4 flex flex-col items-center rounded border border-dashed border-ink-300 bg-white px-6 py-12 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+            <div className="mt-4 flex flex-col items-center rounded border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <Icon name="courses" className="h-6 w-6" />
               </span>
-              <p className="mt-3 font-bold text-ink-900">No courses yet</p>
-              <p className="mt-1 max-w-sm text-sm text-ink-500">
+              <p className="mt-3 font-bold text-body">No courses yet</p>
+              <p className="mt-1 max-w-sm text-sm text-muted">
                 Browse the catalogue and open a course to begin. Your progress will appear here.
               </p>
               <Link
@@ -136,15 +136,15 @@ export default async function DashboardPage() {
                   <Link
                     key={course.id}
                     href={`/courses/${course.slug}`}
-                    className="group flex overflow-hidden rounded border border-ink-200 bg-white transition hover:shadow-soft"
+                    className="group flex overflow-hidden rounded border border-line bg-surface transition hover:shadow-soft"
                   >
                     <CourseThumb
                       title={course.title}
-                      className="hidden w-32 shrink-0 self-stretch border-r border-ink-200 sm:block"
+                      className="hidden w-32 shrink-0 self-stretch border-r border-line sm:block"
                     />
                     <div className="flex min-w-0 flex-1 flex-col p-5">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h3 className="pr-2 text-base font-extrabold leading-snug tracking-tight text-ink-900 group-hover:text-brand-700">
+                        <h3 className="pr-2 text-base font-extrabold leading-snug tracking-tight text-body group-hover:text-accent">
                           {course.title}
                         </h3>
                         {complete ? (
@@ -153,15 +153,15 @@ export default async function DashboardPage() {
                           <Badge variant="info">{done}/{REQUIRED_ACTIVITIES.length} core</Badge>
                         )}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-sm text-ink-600">
+                      <p className="mt-1 line-clamp-2 text-sm text-muted">
                         {course.description ?? 'Open the course to see its activities.'}
                       </p>
                       <div className="mt-auto pt-4">
                         <div className="flex items-center gap-3">
                           <Progress value={percent} className="flex-1" />
-                          <span className="text-xs font-bold tabular-nums text-ink-700">{percent}%</span>
+                          <span className="text-xs font-bold tabular-nums text-body-soft">{percent}%</span>
                         </div>
-                        <p className="mt-2 text-xs text-ink-500">
+                        <p className="mt-2 text-xs text-muted">
                           Pass mark {course.pass_mark}% · {pluralize(rows.length, 'activity attempt')}
                         </p>
                       </div>
@@ -176,8 +176,8 @@ export default async function DashboardPage() {
         {recommended.length > 0 && (
           <section>
             <div className="flex items-end justify-between gap-3">
-              <h2 className="text-xl font-extrabold tracking-tight text-ink-900">Recommended for you</h2>
-              <span className="text-xs font-semibold text-ink-500">Not started</span>
+              <h2 className="text-xl font-extrabold tracking-tight text-body">Recommended for you</h2>
+              <span className="text-xs font-semibold text-muted">Not started</span>
             </div>
             <div
               className={`mt-4 grid gap-4 sm:grid-cols-2 ${
@@ -188,24 +188,24 @@ export default async function DashboardPage() {
                 <Link
                   key={course.id}
                   href={`/courses/${course.slug}`}
-                  className="group flex flex-col overflow-hidden rounded border border-ink-200 bg-white transition hover:shadow-soft"
+                  className="group flex flex-col overflow-hidden rounded border border-line bg-surface transition hover:shadow-soft"
                 >
                   <CourseThumb
                     title={course.title}
-                    className="aspect-video border-b border-ink-200"
+                    className="aspect-video border-b border-line"
                   />
                   <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-base font-extrabold leading-snug tracking-tight text-ink-900 group-hover:text-brand-700">
+                    <h3 className="text-base font-extrabold leading-snug tracking-tight text-body group-hover:text-accent">
                       {course.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-ink-600">
+                    <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
                       {course.description ?? 'A new course is waiting for you.'}
                     </p>
-                    <div className="mt-4 flex items-center justify-between border-t border-ink-100 pt-3">
-                      <span className="text-xs font-semibold text-ink-500">
+                    <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+                      <span className="text-xs font-semibold text-muted">
                         6 activities · Pass {course.pass_mark}%
                       </span>
-                      <Icon name="arrow" className="h-4 w-4 text-brand-700" />
+                      <Icon name="arrow" className="h-4 w-4 text-accent" />
                     </div>
                   </div>
                 </Link>
@@ -214,20 +214,20 @@ export default async function DashboardPage() {
               {recommended.length < 3 && (
                 <Link
                   href="/courses"
-                  className="flex flex-col justify-between rounded border border-dashed border-ink-300 bg-white p-6 transition hover:border-brand-400 hover:bg-brand-50/40"
+                  className="flex flex-col justify-between rounded border border-dashed border-line-strong bg-surface p-6 transition hover:border-brand-400 hover:bg-accent-soft/40"
                 >
                   <div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
                       <Icon name="courses" className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-3 text-base font-extrabold tracking-tight text-ink-900">
+                    <h3 className="mt-3 text-base font-extrabold tracking-tight text-body">
                       Browse the full catalogue
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-600">
+                    <p className="mt-1 text-sm leading-relaxed text-muted">
                       See every published course and choose your next one.
                     </p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-brand-700">
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-accent">
                     View courses
                     <Icon name="arrow" className="h-4 w-4" />
                   </span>
@@ -239,9 +239,9 @@ export default async function DashboardPage() {
 
         <section>
           <div className="flex items-end justify-between gap-3">
-            <h2 className="text-xl font-extrabold tracking-tight text-ink-900">Recent attempts</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-body">Recent attempts</h2>
             {attempts && attempts.length > 0 && (
-              <span className="text-xs font-semibold text-ink-500">Last {attempts.length}</span>
+              <span className="text-xs font-semibold text-muted">Last {attempts.length}</span>
             )}
           </div>
           <div className="mt-4">
@@ -258,9 +258,9 @@ export default async function DashboardPage() {
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded border border-ink-200 bg-white p-4 sm:p-5">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">{label}</p>
-      <p className="mt-1 text-3xl font-extrabold tabular-nums tracking-tight text-ink-900">{value}</p>
+    <div className="rounded border border-line bg-surface p-4 sm:p-5">
+      <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{label}</p>
+      <p className="mt-1 text-3xl font-extrabold tabular-nums tracking-tight text-body">{value}</p>
     </div>
   );
 }

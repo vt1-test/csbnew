@@ -1,21 +1,25 @@
 import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Icon } from '@/components/ui/icons';
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-white lg:grid lg:grid-cols-[minmax(0,1fr)_480px] xl:grid-cols-[minmax(0,1fr)_560px]">
+    <div className="min-h-screen bg-surface lg:grid lg:grid-cols-[minmax(0,1fr)_480px] xl:grid-cols-[minmax(0,1fr)_560px]">
       <div className="flex min-h-screen flex-col px-4 py-6 sm:px-8">
-        <Link href="/" aria-label="SkillForge home" className="self-start">
-          <Logo />
-        </Link>
+        <div className="flex items-center justify-between gap-4 self-stretch">
+          <Link href="/" aria-label="SkillForge home">
+            <Logo />
+          </Link>
+          <ThemeToggle />
+        </div>
         <main className="flex flex-1 items-center justify-center py-10">{children}</main>
-        <p className="text-center text-xs text-ink-500">
+        <p className="text-center text-xs text-muted">
           © {new Date().getFullYear()} SkillForge · Learn. Practise. Prove it.
         </p>
       </div>
 
-      <aside className="relative hidden overflow-hidden bg-ink-900 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+      <aside className="relative hidden overflow-hidden border-line bg-ink-900 p-10 text-white lg:flex lg:flex-col lg:justify-between lg:border-l xl:p-14">
         <div
           aria-hidden="true"
           className="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[28px] border-brand-600/40"

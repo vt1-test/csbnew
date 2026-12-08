@@ -50,13 +50,13 @@ export function RegisterForm() {
 
   if (sent) {
     return (
-      <div className="w-full max-w-[400px] rounded border border-ink-200 bg-white p-7 text-center sm:p-8">
-        <p className="eyebrow text-emerald-700">Almost there</p>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+      <div className="w-full max-w-[400px] rounded border border-line bg-surface p-7 text-center sm:p-8">
+        <p className="eyebrow text-emerald-700 dark:text-emerald-300">Almost there</p>
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-body">
           Check your inbox
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-ink-600">
-          We sent a confirmation link to <strong className="text-ink-900">{form.email}</strong>. Open it
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          We sent a confirmation link to <strong className="text-body">{form.email}</strong>. Open it
           to activate your account, then sign in.
         </p>
         <Link
@@ -72,14 +72,14 @@ export function RegisterForm() {
   return (
     <form
       onSubmit={submit}
-      className="w-full max-w-[400px] space-y-4 rounded border border-ink-200 bg-white p-7 sm:p-8"
+      className="w-full max-w-[400px] space-y-4 rounded border border-line bg-surface p-7 sm:p-8"
     >
       <div>
         <p className="eyebrow">Get started</p>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-body">
           Create your account
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           Free access to every published course.
         </p>
       </div>
@@ -132,7 +132,7 @@ export function RegisterForm() {
       </Field>
 
       {error && (
-        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p className="rounded border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
           {error}
         </p>
       )}
@@ -141,9 +141,9 @@ export function RegisterForm() {
         {busy ? 'Creating account…' : 'Create account'}
       </Button>
 
-      <p className="text-center text-sm text-ink-600">
+      <p className="text-center text-sm text-muted">
         Already registered?{' '}
-        <Link href="/login" className="font-semibold text-brand-700 hover:underline">
+        <Link href="/login" className="font-semibold text-accent hover:underline">
           Sign in
         </Link>
       </p>

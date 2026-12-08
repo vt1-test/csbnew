@@ -16,13 +16,13 @@ export function Progress({
   return (
     <div className={cn('w-full', className)}>
       {label && (
-        <div className="mb-1 flex items-center justify-between text-xs font-medium text-ink-500">
+        <div className="mb-1 flex items-center justify-between text-xs font-medium text-muted">
           <span>{label}</span>
           <span className="tabular-nums">{Math.round(percent)}%</span>
         </div>
       )}
       <div
-        className="h-2 overflow-hidden rounded-full bg-ink-100"
+        className="h-2 overflow-hidden rounded-full bg-subtle"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={max}

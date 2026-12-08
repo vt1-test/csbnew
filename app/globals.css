@@ -3,12 +3,51 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --surface: 255 255 255;
+    --canvas: 247 249 250;
+    --subtle: 242 243 245;
+    --line: 209 215 220;
+    --line-strong: 184 191 196;
+    --body: 28 29 31;
+    --body-soft: 62 65 67;
+    --muted: 106 111 115;
+    --faint: 157 163 167;
+    --accent: 135 16 216;
+    --accent-strong: 109 15 176;
+    --accent-soft: 247 240 254;
+    --accent-line: 221 192 251;
+    --accent-ring: 239 224 253;
+    --accent-highlight: 239 224 253;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface: 28 29 31;
+    --canvas: 17 18 19;
+    --subtle: 45 47 49;
+    --line: 45 47 49;
+    --line-strong: 62 65 67;
+    --body: 242 243 245;
+    --body-soft: 209 215 220;
+    --muted: 157 163 167;
+    --faint: 139 145 150;
+    --accent: 196 142 247;
+    --accent-strong: 221 192 251;
+    --accent-soft: 47 7 76;
+    --accent-line: 109 15 176;
+    --accent-ring: 77 11 124;
+    --accent-highlight: 77 11 124;
+  }
+
   html {
     scroll-behavior: smooth;
+    background-color: rgb(var(--canvas));
   }
 
   body {
-    @apply bg-white text-ink-900;
+    @apply bg-canvas text-body;
   }
 
   h1,
@@ -26,7 +65,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface;
   }
 
   input[type='number']::-webkit-inner-spin-button {
@@ -44,7 +83,7 @@
   }
 
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-widest text-brand-700;
+    @apply text-xs font-bold uppercase tracking-widest text-accent;
   }
 }
 
@@ -63,6 +102,26 @@
 }
 
 @media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --surface: 255 255 255;
+    --canvas: 255 255 255;
+    --subtle: 242 243 245;
+    --line: 209 215 220;
+    --line-strong: 184 191 196;
+    --body: 28 29 31;
+    --body-soft: 62 65 67;
+    --muted: 106 111 115;
+    --faint: 157 163 167;
+    --accent: 135 16 216;
+    --accent-strong: 109 15 176;
+    --accent-soft: 247 240 254;
+    --accent-line: 221 192 251;
+    --accent-ring: 239 224 253;
+    --accent-highlight: 239 224 253;
+  }
+
   .no-print {
     display: none !important;
   }

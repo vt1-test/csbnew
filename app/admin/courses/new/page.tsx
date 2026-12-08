@@ -13,12 +13,12 @@ export default async function NewCoursePage() {
     <main className="px-4 py-8 sm:px-6 lg:px-8">
       <Link
         href="/admin/courses"
-        className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline"
+        className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline"
       >
         ← All courses
       </Link>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">New course</h1>
-      <p className="mt-1 max-w-2xl text-sm text-ink-600">
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-body">New course</h1>
+      <p className="mt-1 max-w-2xl text-sm text-muted">
         Courses start as drafts. Add terms, preview the activities, then publish when the glossary is
         ready.
       </p>

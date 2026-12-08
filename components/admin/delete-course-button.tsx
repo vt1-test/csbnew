@@ -43,7 +43,7 @@ export function DeleteCourseButton({ courseId, title }: { courseId: string; titl
       <Button variant="danger" size="sm" onClick={remove} disabled={busy}>
         {busy ? 'Deleting…' : 'Delete course'}
       </Button>
-      {error && <p className="mt-2 text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

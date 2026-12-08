@@ -34,8 +34,8 @@ export default async function AdminCoursesPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Content</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">Courses</h1>
-          <p className="mt-1 text-sm text-ink-600">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-body">Courses</h1>
+          <p className="mt-1 text-sm text-muted">
             Create a course, add its glossary and publish it when it is ready.
           </p>
         </div>
@@ -47,9 +47,9 @@ export default async function AdminCoursesPage() {
         </Link>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded border border-ink-200 bg-white">
+      <div className="mt-6 overflow-x-auto rounded border border-line bg-surface">
         <table className="w-full min-w-[820px] text-sm">
-          <thead className="border-b border-ink-200 bg-ink-50 text-left text-[11px] uppercase tracking-wide text-ink-500">
+          <thead className="border-b border-line bg-canvas text-left text-[11px] uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-bold">Course</th>
               <th className="px-4 py-3 font-bold">Status</th>
@@ -62,15 +62,15 @@ export default async function AdminCoursesPage() {
           </thead>
           <tbody>
             {((courses ?? []) as Course[]).map((course) => (
-              <tr key={course.id} className="border-t border-ink-100 first:border-t-0 hover:bg-ink-50/60">
+              <tr key={course.id} className="border-t border-line first:border-t-0 hover:bg-canvas/60">
                 <td className="px-4 py-3.5">
                   <Link
                     href={`/admin/courses/${course.id}`}
-                    className="font-bold text-ink-900 hover:text-brand-700"
+                    className="font-bold text-body hover:text-accent"
                   >
                     {course.title}
                   </Link>
-                  <p className="text-xs text-ink-500">/courses/{course.slug}</p>
+                  <p className="text-xs text-muted">/courses/{course.slug}</p>
                 </td>
                 <td className="px-4 py-3.5">
                   <Badge
@@ -85,22 +85,22 @@ export default async function AdminCoursesPage() {
                     {course.status}
                   </Badge>
                 </td>
-                <td className="px-4 py-3.5 tabular-nums text-ink-600">
+                <td className="px-4 py-3.5 tabular-nums text-muted">
                   {termCounts.get(course.id) ?? 0}
                 </td>
-                <td className="px-4 py-3.5 tabular-nums text-ink-600">
+                <td className="px-4 py-3.5 tabular-nums text-muted">
                   {enrollmentCounts.get(course.id) ?? 0}
                 </td>
-                <td className="px-4 py-3.5 tabular-nums text-ink-600">
+                <td className="px-4 py-3.5 tabular-nums text-muted">
                   {certificateCounts.get(course.id) ?? 0}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 text-ink-500">
+                <td className="whitespace-nowrap px-4 py-3.5 text-muted">
                   {formatDate(course.updated_at)}
                 </td>
                 <td className="px-4 py-3.5 text-right">
                   <Link
                     href={`/admin/courses/${course.id}`}
-                    className="font-bold text-brand-700 hover:underline"
+                    className="font-bold text-accent hover:underline"
                   >
                     Edit
                   </Link>
@@ -109,7 +109,7 @@ export default async function AdminCoursesPage() {
             ))}
             {(courses ?? []).length === 0 && (
               <tr>
-                <td colSpan={7} className="p-10 text-center text-ink-500">
+                <td colSpan={7} className="p-10 text-center text-muted">
                   No courses yet. Create your first course to get started.
                 </td>
               </tr>

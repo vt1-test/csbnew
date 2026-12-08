@@ -64,9 +64,9 @@ export function CsvImport({ courseId }: { courseId: string }) {
       >
         {busy ? 'Importing…' : 'Import CSV'}
       </Button>
-      <span className="text-xs text-ink-500">Columns: term, definition, crossword (1/0)</span>
+      <span className="text-xs text-muted">Columns: term, definition, crossword (1/0)</span>
       {message && (
-        <span className={`text-xs font-medium ${error ? 'text-rose-600' : 'text-emerald-700'}`}>
+        <span className={`text-xs font-medium ${error ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-300'}`}>
           {message}
         </span>
       )}

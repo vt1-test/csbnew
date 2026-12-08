@@ -24,7 +24,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
 
   if (terms.length === 0) {
     return (
-      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
+      <div className="rounded border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
         This course does not have any glossary terms yet.
       </div>
     );
@@ -104,20 +104,20 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
 
   if (summary) {
     return (
-      <div className="mx-auto max-w-xl rounded border border-ink-200 bg-white p-8 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Deck complete</p>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
+      <div className="mx-auto max-w-xl rounded border border-line bg-surface p-8 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Deck complete</p>
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-body">
           You knew {summary.correct} of {summary.total}
         </h2>
-        <p className="mt-2 text-lg font-bold text-ink-700">Score {summary.score}%</p>
-        <p className="mt-2 text-sm text-ink-600">
+        <p className="mt-2 text-lg font-bold text-body-soft">Score {summary.score}%</p>
+        <p className="mt-2 text-sm text-muted">
           {summary.saved
             ? summary.passed
               ? 'Passed. Progress saved.'
               : 'Attempt saved. Review the deck and try again to reach the pass mark.'
             : 'Your result is ready but has not been saved yet.'}
         </p>
-        {error && <p className="mt-3 text-sm font-medium text-rose-600">{error}</p>}
+        {error && <p className="mt-3 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button onClick={restart} variant="secondary">
             Go again
@@ -134,7 +134,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
 
   return (
     <div className="mx-auto max-w-xl">
-      <div className="mb-4 flex items-center justify-between text-sm text-ink-500">
+      <div className="mb-4 flex items-center justify-between text-sm text-muted">
         <span>
           Card {index + 1} of {terms.length}
         </span>
@@ -164,7 +164,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
               </span>
               <span className="mt-6 text-xs text-brand-200">Click to reveal the definition</span>
             </div>
-            <div className="absolute inset-0 flex items-center justify-center rounded border border-ink-200 bg-white p-8 text-center text-lg leading-relaxed text-ink-800 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="absolute inset-0 flex items-center justify-center rounded border border-line bg-surface p-8 text-center text-lg leading-relaxed text-body-soft [backface-visibility:hidden] [transform:rotateY(180deg)]">
               {term.definition}
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function FlashCards({ terms, courseId }: { terms: Term[]; courseI
           Got it
         </Button>
       </div>
-      {error && <p className="mt-4 text-center text-sm font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-4 text-center text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

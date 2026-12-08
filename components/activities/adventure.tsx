@@ -37,7 +37,7 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
 
   if (terms.length < 4) {
     return (
-      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
+      <div className="rounded border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
         The adventure needs at least four glossary terms.
       </div>
     );
@@ -113,7 +113,7 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
         <p className="mt-3 text-ink-300">
           {defeated} of {ENEMIES.length} enemies beaten · {over.score}%
         </p>
-        <p className="mt-2 text-sm text-ink-400">
+        <p className="mt-2 text-sm text-faint">
           {over.saved
             ? over.passed
               ? 'Attempt saved and passed. Adventure is a bonus activity.'
@@ -130,7 +130,7 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
 
   if (!mounted) {
     return (
-      <div className="mx-auto max-w-3xl rounded border border-ink-800 bg-ink-900 p-8 text-center text-sm text-ink-400">
+      <div className="mx-auto max-w-3xl rounded border border-ink-800 bg-ink-900 p-8 text-center text-sm text-faint">
         Preparing your quest…
       </div>
     );
@@ -165,7 +165,7 @@ export default function Adventure({ terms, courseId }: { terms: Term[]; courseId
         />
       </div>
 
-      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">
+      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">
         Enemy {Math.min(stage + 1, ENEMIES.length)} of {ENEMIES.length} · Question {index + 1} of{' '}
         {questions.length}
       </p>

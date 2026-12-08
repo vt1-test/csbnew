@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Sign in' };
 export default function LoginPage() {
   return (
     <AuthShell>
-      <Suspense fallback={<div className="h-[520px] w-full max-w-[400px] animate-pulse rounded border border-ink-200 bg-ink-50" />}>
+      <Suspense fallback={<div className="h-[520px] w-full max-w-[400px] animate-pulse rounded border border-line bg-canvas" />}>
         <LoginForm />
       </Suspense>
     </AuthShell>

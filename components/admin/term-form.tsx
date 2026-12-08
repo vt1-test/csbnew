@@ -75,18 +75,18 @@ export function TermForm({
         />
       </Field>
 
-      <label className="flex items-center gap-2 text-sm font-medium text-ink-700">
+      <label className="flex items-center gap-2 text-sm font-medium text-body-soft">
         <input
           type="checkbox"
           checked={form.crossword_eligible}
           onChange={(event) => setForm({ ...form, crossword_eligible: event.target.checked })}
-          className="h-4 w-4 rounded border-ink-300"
+          className="h-4 w-4 rounded border-line-strong"
         />
         Include in the crossword
       </label>
 
       {error && (
-        <p className="rounded bg-rose-50 px-3 py-2 text-sm text-rose-700" role="alert">
+        <p className="rounded bg-rose-50 dark:bg-rose-950 px-3 py-2 text-sm text-rose-700" role="alert">
           {error}
         </p>
       )}

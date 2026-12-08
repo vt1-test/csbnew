@@ -59,17 +59,17 @@ export function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded border border-ink-200 bg-white shadow-soft',
+          'relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded border border-line bg-surface shadow-soft',
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-ink-100 p-5">
+        <div className="flex items-start justify-between gap-4 border-b border-line p-5">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold text-ink-900">
+            <h2 id={titleId} className="text-lg font-semibold text-body">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-ink-600">
+              <p id={descriptionId} className="mt-1 text-sm text-muted">
                 {description}
               </p>
             )}
@@ -77,7 +77,7 @@ export function Dialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
+            className="rounded p-1.5 text-faint transition hover:bg-subtle hover:text-body-soft"
             aria-label="Close dialog"
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -86,7 +86,7 @@ export function Dialog({
           </button>
         </div>
         <div className="p-5">{children}</div>
-        {footer && <div className="border-t border-ink-100 p-5">{footer}</div>}
+        {footer && <div className="border-t border-line p-5">{footer}</div>}
       </div>
     </div>
   );

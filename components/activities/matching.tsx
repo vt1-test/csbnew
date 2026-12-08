@@ -35,7 +35,7 @@ export default function Matching({
 
   if (terms.length === 0) {
     return (
-      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
+      <div className="rounded border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
         This course does not have any glossary terms yet.
       </div>
     );
@@ -43,7 +43,7 @@ export default function Matching({
 
   if (!mounted) {
     return (
-      <div className="rounded border border-ink-200 bg-white p-8 text-center text-sm text-ink-500">
+      <div className="rounded border border-line bg-surface p-8 text-center text-sm text-muted">
         Preparing pairs…
       </div>
     );
@@ -97,22 +97,22 @@ export default function Matching({
 
   if (result) {
     return (
-      <div className="mx-auto max-w-xl rounded border border-ink-200 bg-white p-8 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Round complete</p>
-        <h2 className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
+      <div className="mx-auto max-w-xl rounded border border-line bg-surface p-8 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Round complete</p>
+        <h2 className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-body">
           {result.score}%
         </h2>
-        <p className="mt-2 text-ink-600">
+        <p className="mt-2 text-muted">
           {misses} {misses === 1 ? 'miss' : 'misses'} · {subset.length} pairs matched
         </p>
-        <p className="mt-2 text-sm font-medium text-ink-700">
+        <p className="mt-2 text-sm font-medium text-body-soft">
           {result.saved
             ? result.passed
               ? 'Passed. Progress saved.'
               : 'Attempt saved. Try again to improve your score.'
             : 'Your result has not been saved yet.'}
         </p>
-        {error && <p className="mt-3 text-sm font-medium text-rose-600">{error}</p>}
+        {error && <p className="mt-3 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button onClick={() => window.location.reload()} variant="secondary">
             New round
@@ -129,11 +129,11 @@ export default function Matching({
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-600">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <span>
           Match each term to its definition. {matched} of {subset.length} matched.
         </span>
-        <span className="font-bold text-rose-600">{misses} misses</span>
+        <span className="font-bold text-rose-600 dark:text-rose-400">{misses} misses</span>
       </div>
       <Progress value={matched} max={subset.length} className="mb-6" />
 
@@ -150,10 +150,10 @@ export default function Matching({
                 onClick={() => setSelectedTerm(term.id)}
                 className={`w-full rounded border-2 p-3.5 text-left text-sm font-bold transition ${
                   isMatched
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
                     : isSelected
-                      ? 'border-brand-500 bg-brand-50 text-brand-900'
-                      : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300'
+                      ? 'border-brand-500 bg-accent-soft text-accent-strong'
+                      : 'border-line bg-surface text-body-soft hover:border-accent-line'
                 }`}
               >
                 {term.term}
@@ -173,10 +173,10 @@ export default function Matching({
                 onClick={() => pickDefinition(definition.id)}
                 className={`w-full rounded border-2 p-3.5 text-left text-sm leading-relaxed transition ${
                   isMatched
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
                     : wrongFlash === definition.id
-                      ? 'border-rose-500 bg-rose-50 text-rose-900'
-                      : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
+                      ? 'border-rose-500 bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-200'
+                      : 'border-line bg-surface text-body-soft hover:border-accent-line'
                 }`}
               >
                 {definition.definition}
@@ -186,7 +186,7 @@ export default function Matching({
         </div>
       </div>
 
-      {error && <p className="mt-4 text-center text-sm font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-4 text-center text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

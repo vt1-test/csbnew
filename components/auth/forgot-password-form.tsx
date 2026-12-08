@@ -29,20 +29,20 @@ export function ForgotPasswordForm() {
   return (
     <form
       onSubmit={submit}
-      className="w-full max-w-[400px] space-y-5 rounded border border-ink-200 bg-white p-7 sm:p-8"
+      className="w-full max-w-[400px] space-y-5 rounded border border-line bg-surface p-7 sm:p-8"
     >
       <div>
         <p className="eyebrow">Account help</p>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-body">
           Reset password
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           We will email you a secure link to choose a new password.
         </p>
       </div>
 
       {state === 'sent' ? (
-        <p className="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900" role="status">
+        <p className="rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-3 py-2 text-sm text-emerald-900 dark:text-emerald-200" role="status">
           If an account exists for <strong>{email}</strong>, a reset link is on its way.
         </p>
       ) : (
@@ -59,7 +59,7 @@ export function ForgotPasswordForm() {
             />
           </Field>
           {state === 'error' && (
-            <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+            <p className="rounded border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
               {message}
             </p>
           )}
@@ -70,7 +70,7 @@ export function ForgotPasswordForm() {
       )}
 
       <p className="text-center text-sm">
-        <Link href="/login" className="font-semibold text-brand-700 hover:underline">
+        <Link href="/login" className="font-semibold text-accent hover:underline">
           Back to sign in
         </Link>
       </p>

@@ -2,12 +2,12 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const variants = {
-  default: 'bg-ink-100 text-ink-700',
-  success: 'bg-emerald-50 text-emerald-800',
+  default: 'bg-subtle text-body-soft',
+  success: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300',
   warning: 'bg-deal text-[#3d3c0a]',
-  danger: 'bg-red-50 text-red-700',
-  info: 'bg-brand-50 text-brand-800',
-  outline: 'border border-ink-300 bg-white text-ink-700',
+  danger: 'bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300',
+  info: 'bg-accent-soft text-accent-strong',
+  outline: 'border border-line-strong bg-surface text-body-soft',
 };
 
 export function Badge({

@@ -2,10 +2,12 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const variants = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-brand-300',
-  secondary: 'border border-ink-900 bg-white text-ink-900 hover:bg-ink-50',
-  ghost: 'text-brand-700 hover:bg-brand-50',
-  danger: 'bg-[#b32d0f] text-white hover:bg-[#8f240c] disabled:bg-[#d98a78]',
+  primary:
+    'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-brand-300 dark:disabled:bg-brand-900',
+  secondary: 'border border-body bg-surface text-body hover:bg-canvas',
+  ghost: 'text-accent hover:bg-accent-soft',
+  danger:
+    'bg-[#b32d0f] text-white hover:bg-[#8f240c] disabled:bg-[#d98a78] dark:disabled:bg-[#7a2a17]',
   dark: 'bg-ink-900 text-white hover:bg-ink-800',
 };
 

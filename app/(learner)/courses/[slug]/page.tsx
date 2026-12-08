@@ -164,18 +164,18 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <div className="lg:pt-9">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">Activities</h2>
-                <p className="mt-1 text-sm text-ink-500">
+                <h2 className="text-2xl font-extrabold tracking-tight text-body">Activities</h2>
+                <p className="mt-1 text-sm text-muted">
                   Work through the four core activities to qualify for a certificate. Bonus practice
                   does not affect eligibility.
                 </p>
               </div>
-              <span className="text-xs font-semibold text-ink-500">
+              <span className="text-xs font-semibold text-muted">
                 {pluralize(rows.length, 'attempt')} recorded
               </span>
             </div>
 
-            <div className="mt-4 overflow-hidden rounded border border-ink-200 bg-white">
+            <div className="mt-4 overflow-hidden rounded border border-line bg-surface">
               {ACTIVITIES.map((activity, index) => {
                 const score = scoreFor(activity.key);
                 const completed = completedFor(activity.key);
@@ -184,30 +184,30 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   <Link
                     key={activity.key}
                     href={`/courses/${course.slug}/${activity.href}`}
-                    className="group flex items-start gap-3 border-b border-ink-100 p-4 transition last:border-0 hover:bg-brand-50/50 sm:gap-4 sm:p-5"
+                    className="group flex items-start gap-3 border-b border-line p-4 transition last:border-0 hover:bg-accent-soft/50 sm:gap-4 sm:p-5"
                   >
                     <span className="mt-0.5 w-6 shrink-0 text-sm font-extrabold tabular-nums text-ink-300">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-bold text-ink-900 group-hover:text-brand-700">
+                        <h3 className="text-base font-bold text-body group-hover:text-accent">
                           {activity.title}
                         </h3>
                         {activity.optional && <Badge variant="outline">Bonus</Badge>}
                         {completed && <Badge variant="success">Passed</Badge>}
                         {!completed && score != null && <Badge variant="warning">In progress</Badge>}
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-600">{activity.description}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{activity.description}</p>
                       {score != null && (
-                        <p className="mt-1.5 text-xs font-semibold text-ink-500">
-                          Best score <span className="tabular-nums text-ink-900">{score}%</span>
+                        <p className="mt-1.5 text-xs font-semibold text-muted">
+                          Best score <span className="tabular-nums text-body">{score}%</span>
                         </p>
                       )}
                     </div>
                     <Icon
                       name="chevron"
-                      className="mt-1 h-4 w-4 shrink-0 text-ink-400 transition group-hover:text-brand-700"
+                      className="mt-1 h-4 w-4 shrink-0 text-faint transition group-hover:text-accent"
                     />
                   </Link>
                 );
@@ -216,38 +216,38 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </div>
 
           <aside className="relative z-10 space-y-4 lg:-mt-28">
-            <div className="rounded border border-ink-200 bg-white p-5 shadow-soft">
+            <div className="rounded border border-line bg-surface p-5 shadow-soft">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="font-bold text-ink-900">Certificate progress</h2>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                <h2 className="font-bold text-body">Certificate progress</h2>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <Icon name="award" className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-4 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
+              <p className="mt-4 text-4xl font-extrabold tabular-nums tracking-tight text-body">
                 {percent}%
               </p>
               <Progress value={percent} className="mt-2" label="Core activities passed" />
-              <p className="mt-2 text-xs leading-relaxed text-ink-500">
+              <p className="mt-2 text-xs leading-relaxed text-muted">
                 Pass all four core activities to earn a certificate.
               </p>
 
-              <ul className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
+              <ul className="mt-4 divide-y divide-line border-y border-line">
                 {REQUIRED_ACTIVITIES.map((activity) => {
                   const done = completedRequired.includes(activity);
                   return (
                     <li key={activity} className="flex items-center justify-between gap-2 py-2.5">
-                      <span className={done ? 'text-sm font-semibold text-ink-900' : 'text-sm text-ink-500'}>
+                      <span className={done ? 'text-sm font-semibold text-body' : 'text-sm text-muted'}>
                         {activity === 'flashcards'
                           ? 'Flash cards'
                           : activity.charAt(0).toUpperCase() + activity.slice(1)}
                       </span>
                       {done ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 dark:text-emerald-300">
                           <Icon name="check" className="h-3.5 w-3.5" />
                           Passed
                         </span>
                       ) : (
-                        <span className="text-xs font-semibold text-ink-400">Pending</span>
+                        <span className="text-xs font-semibold text-faint">Pending</span>
                       )}
                     </li>
                   );
@@ -255,9 +255,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               </ul>
 
               {certificate ? (
-                <div className="mt-4 rounded border border-emerald-200 bg-emerald-50 p-4">
-                  <p className="text-sm font-bold text-emerald-900">Certificate issued</p>
-                  <p className="mt-1 text-xs text-emerald-800">
+                <div className="mt-4 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 p-4">
+                  <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">Certificate issued</p>
+                  <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-300">
                     Final score {certificate.final_score}% · code {certificate.verify_code}
                   </p>
                   <Link href={`/certificates/${certificate.id}`} className="mt-3 inline-block">
@@ -265,7 +265,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   </Link>
                 </div>
               ) : (
-                <p className="mt-4 rounded bg-ink-50 p-4 text-xs leading-relaxed text-ink-600">
+                <p className="mt-4 rounded bg-canvas p-4 text-xs leading-relaxed text-muted">
                   {completedRequired.length} of {REQUIRED_ACTIVITIES.length} core activities passed.
                   {course.certificate_enabled
                     ? ' Keep going — the certificate is issued automatically.'
@@ -274,13 +274,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               )}
             </div>
 
-            <div className="rounded border border-ink-200 bg-white p-5">
-              <h2 className="font-bold text-ink-900">How scoring works</h2>
-              <p className="mt-2 text-xs leading-relaxed text-ink-600">
+            <div className="rounded border border-line bg-surface p-5">
+              <h2 className="font-bold text-body">How scoring works</h2>
+              <p className="mt-2 text-xs leading-relaxed text-muted">
                 Each activity records your best score. You need {course.pass_mark}% or higher in flash
                 cards, quiz, matching and crossword. Glossary and Adventure are bonus practice.
               </p>
-              <p className="mt-3 text-xs font-semibold text-brand-700">
+              <p className="mt-3 text-xs font-semibold text-accent">
                 {pluralize(rows.length, 'attempt')} recorded so far.
               </p>
             </div>

@@ -60,28 +60,28 @@ export default async function AdminUserDetailPage({
     <main className="px-4 py-8 sm:px-6 lg:px-8">
       <Link
         href="/admin/users"
-        className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline"
+        className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline"
       >
         ← All users
       </Link>
 
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-lg font-extrabold text-brand-700">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-lg font-extrabold text-accent">
             {initials(user.full_name, user.email)}
           </span>
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-ink-900">
+            <h1 className="text-3xl font-extrabold tracking-tight text-body">
               {user.full_name ?? 'Unnamed learner'}
             </h1>
-            <p className="text-sm text-ink-600">{user.email}</p>
-            <p className="text-xs text-ink-500">
+            <p className="text-sm text-muted">{user.email}</p>
+            <p className="text-xs text-muted">
               Joined {formatDate(user.created_at)} · Last seen {formatDateTime(user.last_seen_at)}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold uppercase tracking-wide text-ink-500">Role</span>
+          <span className="text-xs font-bold uppercase tracking-wide text-muted">Role</span>
           <RoleSelect userId={user.id} role={user.role} />
         </div>
       </div>
@@ -95,17 +95,17 @@ export default async function AdminUserDetailPage({
 
       <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <section>
-          <h2 className="text-lg font-bold text-ink-900">Recent attempts</h2>
+          <h2 className="text-lg font-bold text-body">Recent attempts</h2>
           <div className="mt-3">
             <RecentAttempts attempts={recent} emptyMessage="This learner has not attempted an activity yet." />
           </div>
         </section>
 
         <section className="space-y-4">
-          <div className="rounded border border-ink-200 bg-white p-5">
-            <h2 className="font-bold text-ink-900">Course progress</h2>
+          <div className="rounded border border-line bg-surface p-5">
+            <h2 className="font-bold text-body">Course progress</h2>
             {relevantCourses.length === 0 ? (
-              <p className="mt-3 text-sm text-ink-500">No course activity yet.</p>
+              <p className="mt-3 text-sm text-muted">No course activity yet.</p>
             ) : (
               <ul className="mt-3 space-y-4">
                 {relevantCourses.map((course) => {
@@ -121,7 +121,7 @@ export default async function AdminUserDetailPage({
                       <div className="flex items-start justify-between gap-2">
                         <Link
                           href={`/admin/courses/${course.id}`}
-                          className="text-sm font-bold text-brand-700 hover:underline"
+                          className="text-sm font-bold text-accent hover:underline"
                         >
                           {course.title}
                         </Link>
@@ -133,7 +133,7 @@ export default async function AdminUserDetailPage({
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-1 text-xs text-ink-500">
+                      <p className="mt-1 text-xs text-muted">
                         {pluralize(rows.length, 'activity')} recorded
                         {certificate ? ` · certificate ${certificate.verify_code}` : ''}
                       </p>
@@ -144,20 +144,20 @@ export default async function AdminUserDetailPage({
             )}
           </div>
 
-          <div className="rounded border border-ink-200 bg-white p-5 text-xs leading-relaxed text-ink-600">
-            <h2 className="text-sm font-bold text-ink-900">Account</h2>
+          <div className="rounded border border-line bg-surface p-5 text-xs leading-relaxed text-muted">
+            <h2 className="text-sm font-bold text-body">Account</h2>
             <dl className="mt-3 space-y-2">
               <div className="flex justify-between gap-3">
-                <dt className="text-ink-500">User ID</dt>
-                <dd className="font-mono text-[10px] text-ink-700">{user.id}</dd>
+                <dt className="text-muted">User ID</dt>
+                <dd className="font-mono text-[10px] text-body-soft">{user.id}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-ink-500">Role</dt>
-                <dd className="font-bold capitalize text-ink-800">{user.role}</dd>
+                <dt className="text-muted">Role</dt>
+                <dd className="font-bold capitalize text-body-soft">{user.role}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-ink-500">Updated</dt>
-                <dd className="text-ink-700">{formatDateTime(user.updated_at)}</dd>
+                <dt className="text-muted">Updated</dt>
+                <dd className="text-body-soft">{formatDateTime(user.updated_at)}</dd>
               </div>
             </dl>
           </div>
@@ -169,9 +169,9 @@ export default async function AdminUserDetailPage({
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded border border-ink-200 bg-white p-5">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">{label}</p>
-      <p className="mt-2 truncate text-2xl font-extrabold tabular-nums tracking-tight text-ink-900">{value}</p>
+    <div className="rounded border border-line bg-surface p-5">
+      <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{label}</p>
+      <p className="mt-2 truncate text-2xl font-extrabold tabular-nums tracking-tight text-body">{value}</p>
     </div>
   );
 }

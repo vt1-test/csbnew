@@ -46,13 +46,13 @@ export default async function CoursesPage({
 
   return (
     <main>
-      <div className="border-b border-ink-200 bg-white">
+      <div className="border-b border-line bg-surface">
         <div className="container-page py-8">
           <p className="eyebrow">Catalogue</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[34px]">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-body sm:text-[34px]">
             Courses
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-600">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
             Every course pairs a glossary with six practice formats. Pass the four core activities to
             unlock a certificate.
           </p>
@@ -64,7 +64,7 @@ export default async function CoursesPage({
               </label>
               <Icon
                 name="search"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
               />
               <input
                 id="catalogue-search"
@@ -72,7 +72,7 @@ export default async function CoursesPage({
                 type="search"
                 defaultValue={query}
                 placeholder="Search by course title or description"
-                className="w-full rounded-full border border-ink-900 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-900 placeholder:text-ink-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-full border border-body bg-surface py-2.5 pl-10 pr-4 text-sm text-body placeholder:text-muted focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-accent-ring"
               />
             </div>
             <button
@@ -87,41 +87,41 @@ export default async function CoursesPage({
 
       <div className="container-page py-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-ink-600">
+          <p className="text-sm font-semibold text-muted">
             {filteredCourses.length} {filteredCourses.length === 1 ? 'course' : 'courses'}
             {query && (
               <>
                 {' '}
-                for <span className="text-ink-900">“{query}”</span>
+                for <span className="text-body">“{query}”</span>
               </>
             )}
           </p>
           {query && (
-            <Link href="/courses" className="text-sm font-bold text-brand-700 hover:underline">
+            <Link href="/courses" className="text-sm font-bold text-accent hover:underline">
               Clear search
             </Link>
           )}
         </div>
 
         {filteredCourses.length === 0 ? (
-          <div className="mt-4 rounded border border-dashed border-ink-300 bg-white px-6 py-12 text-center">
+          <div className="mt-4 rounded border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
             {query ? (
               <>
-                <p className="font-bold text-ink-900">No courses match “{query}”</p>
-                <p className="mt-1 text-sm text-ink-500">
+                <p className="font-bold text-body">No courses match “{query}”</p>
+                <p className="mt-1 text-sm text-muted">
                   Try a broader term, or clear the search to see the full catalogue.
                 </p>
                 <Link
                   href="/courses"
-                  className="mt-4 inline-block rounded border border-ink-900 px-4 py-2 text-sm font-bold text-ink-900 hover:bg-ink-50"
+                  className="mt-4 inline-block rounded border border-body px-4 py-2 text-sm font-bold text-body hover:bg-canvas"
                 >
                   Clear search
                 </Link>
               </>
             ) : (
               <>
-                <p className="font-bold text-ink-900">No published courses yet</p>
-                <p className="mt-1 text-sm text-ink-500">
+                <p className="font-bold text-body">No published courses yet</p>
+                <p className="mt-1 text-sm text-muted">
                   An administrator needs to publish a course before learners can open it.
                 </p>
               </>
@@ -140,13 +140,13 @@ export default async function CoursesPage({
               return (
                 <article
                   key={course.id}
-                  className="group flex flex-col overflow-hidden rounded border border-ink-200 bg-white transition hover:shadow-soft"
+                  className="group flex flex-col overflow-hidden rounded border border-line bg-surface transition hover:shadow-soft"
                 >
-                  <CourseThumb title={course.title} className="aspect-video border-b border-ink-200" />
+                  <CourseThumb title={course.title} className="aspect-video border-b border-line" />
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-muted">
                         {pluralize(termCounts.get(course.id) ?? 0, 'term')} · 6 activities
                       </span>
                       {passed === REQUIRED_ACTIVITIES.length ? (
@@ -160,12 +160,12 @@ export default async function CoursesPage({
                       )}
                     </div>
 
-                    <h2 className="mt-2 text-lg font-extrabold leading-snug tracking-tight text-ink-900">
-                      <Link href={`/courses/${course.slug}`} className="hover:text-brand-700">
+                    <h2 className="mt-2 text-lg font-extrabold leading-snug tracking-tight text-body">
+                      <Link href={`/courses/${course.slug}`} className="hover:text-accent">
                         {course.title}
                       </Link>
                     </h2>
-                    <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-ink-600">
+                    <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
                       {course.description ?? 'Open the course to review its glossary and activities.'}
                     </p>
 
@@ -173,19 +173,19 @@ export default async function CoursesPage({
                       <div className="mt-4">
                         <div className="flex items-center gap-2">
                           <Progress value={percent} className="flex-1" />
-                          <span className="text-xs font-bold tabular-nums text-ink-700">{percent}%</span>
+                          <span className="text-xs font-bold tabular-nums text-body-soft">{percent}%</span>
                         </div>
                       </div>
                     )}
 
-                    <div className="mt-4 flex items-center justify-between border-t border-ink-100 pt-3">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-500">
+                    <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
                         <Icon name="shield" className="h-4 w-4" />
                         {course.certificate_enabled ? 'Certificate' : 'No certificate'}
                       </span>
                       <Link
                         href={`/courses/${course.slug}`}
-                        className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline"
+                        className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline"
                       >
                         {started ? 'Continue' : 'Open course'}
                         <Icon name="arrow" className="h-4 w-4" />

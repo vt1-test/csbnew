@@ -33,7 +33,7 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
 
   if (terms.length < 4) {
     return (
-      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
+      <div className="rounded border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
         A quiz needs at least four glossary terms.
       </div>
     );
@@ -87,22 +87,22 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
   if (finished) {
     const correct = finished.answers.filter(Boolean).length;
     return (
-      <div className="mx-auto max-w-2xl rounded border border-ink-200 bg-white p-8 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Quiz complete</p>
-        <h2 className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-ink-900">
+      <div className="mx-auto max-w-2xl rounded border border-line bg-surface p-8 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Quiz complete</p>
+        <h2 className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-body">
           {finished.score}%
         </h2>
-        <p className="mt-2 text-ink-600">
+        <p className="mt-2 text-muted">
           {correct} of {finished.answers.length} correct
         </p>
-        <p className="mt-2 text-sm font-medium text-ink-700">
+        <p className="mt-2 text-sm font-medium text-body-soft">
           {finished.saved
             ? finished.passed
               ? 'Passed. Progress saved.'
               : 'Attempt saved. Review the glossary and try a new set.'
             : 'Your result has not been saved yet.'}
         </p>
-        {error && <p className="mt-3 text-sm font-medium text-rose-600">{error}</p>}
+        {error && <p className="mt-3 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button onClick={() => window.location.reload()} variant="secondary">
             Try a new set
@@ -119,7 +119,7 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
 
   if (!mounted) {
     return (
-      <div className="mx-auto max-w-2xl rounded border border-ink-200 bg-white p-8 text-center text-sm text-ink-500">
+      <div className="mx-auto max-w-2xl rounded border border-line bg-surface p-8 text-center text-sm text-muted">
         Preparing questions…
       </div>
     );
@@ -130,11 +130,11 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
   return (
     <div className="mx-auto max-w-2xl">
       <Progress value={index} max={questions.length} label={`Question ${index + 1} of ${questions.length}`} className="mb-6" />
-      <div className="rounded border border-ink-200 bg-white p-6 sm:p-8">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">
+      <div className="rounded border border-line bg-surface p-6 sm:p-8">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
           {question.mode === 'term-to-def' ? 'Term to definition' : 'Definition to term'}
         </p>
-        <h2 className="mt-3 text-xl font-bold leading-relaxed text-ink-900">{question.prompt}</h2>
+        <h2 className="mt-3 text-xl font-bold leading-relaxed text-body">{question.prompt}</h2>
 
         <div className="mt-6 space-y-2">
           {question.options.map((option, optionIndex) => {
@@ -149,12 +149,12 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
                 onClick={() => setPicked(optionIndex)}
                 className={`w-full rounded border-2 p-4 text-left text-sm leading-relaxed transition ${
                   isAnswer
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200'
                     : isWrongPick
-                      ? 'border-rose-500 bg-rose-50 text-rose-900'
+                      ? 'border-rose-500 bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-200'
                       : selected
-                        ? 'border-brand-500 bg-brand-50'
-                        : 'border-ink-200 bg-white hover:border-brand-300 hover:bg-ink-50'
+                        ? 'border-brand-500 bg-accent-soft'
+                        : 'border-line bg-surface hover:border-accent-line hover:bg-canvas'
                 }`}
               >
                 {option}
@@ -164,7 +164,7 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <p className="text-sm text-ink-500" aria-live="polite">
+          <p className="text-sm text-muted" aria-live="polite">
             {picked === null
               ? 'Choose one answer.'
               : picked === question.answerIndex
@@ -176,7 +176,7 @@ export default function Quiz({ terms, courseId, count = 10 }: { terms: Term[]; c
           </Button>
         </div>
       </div>
-      {error && <p className="mt-4 text-center text-sm font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-4 text-center text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

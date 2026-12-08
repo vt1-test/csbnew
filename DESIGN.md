@@ -27,6 +27,31 @@ Reference: Udemy's public catalogue and course-detail patterns (navigation densi
 
 Body text on white is `ink-900`; muted text is `ink-500` or darker. Brand purple on white meets contrast for large text and UI; use `brand-700` for small text links.
 
+## Dark Theme
+
+The interface supports a light and dark theme. Theme choice is class-based (`darkMode: 'class'`), applied to `<html>` by a synchronous inline script before first paint, persisted in `localStorage.theme`, and defaults to the operating system preference when nothing is stored. A `ThemeToggle` appears in the public header, learner top bar, admin header, auth shell, verification page, and error pages.
+
+Neutral surfaces are expressed through semantic tokens so both themes stay consistent. Fixed brand and dark bands (`ink-900`, `ink-950`) remain dark in both themes.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `surface` | `#ffffff` | `#1c1d1f` | Cards, headers, inputs, panels |
+| `canvas` | `#f7f9fa` | `#111213` | Page canvas and quiet fills |
+| `subtle` | `#f2f3f5` | `#2d2f31` | Neutral badges, progress tracks |
+| `line` | `#d1d7dc` | `#2d2f31` | Borders and dividers |
+| `line-strong` | `#b8bfc4` | `#3e4143` | Input and control borders |
+| `body` | `#1c1d1f` | `#f2f3f5` | Primary text and strong borders |
+| `body-soft` | `#3e4143` | `#d1d7dc` | Secondary headings and labels |
+| `muted` | `#6a6f73` | `#9da3a7` | Body copy, metadata, icons |
+| `faint` | `#9da3a7` | `#8b9196` | Placeholders and de-emphasised detail |
+| `accent` | `#8710d8` | `#c48ef7` | Links, eyebrows, active text |
+| `accent-strong` | `#6d0fb0` | `#ddc0fb` | Text on accent-soft surfaces |
+| `accent-soft` | `#f7f0fe` | `#2f074c` | Selected rows, callouts, info badges |
+| `accent-line` | `#ddc0fb` | `#6d0fb0` | Accent borders and hover rules |
+| `accent-ring` | `#efe0fd` | `#4d0b7c` | Focus rings on inputs |
+
+Status colors (success, warning, error) use the same hue in both themes but swap to dark-tinted backgrounds with light text. Disabled primary buttons are dimmed in both themes. Print always reverts to the light palette so certificates remain legible on paper.
+
 ## Typography
 
 - Family: `"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`. No proprietary Udemy font.
@@ -40,7 +65,7 @@ Body text on white is `ink-900`; muted text is `ink-500` or darker. Brand purple
 
 - Page container: 1340 px max, 16/24/32 px responsive gutters.
 - Marketing: full-width bands with strong horizontal rules; hero uses a two-column split at `lg`.
-- App: 260 px white sidebar + sticky 64 px top bar; content on `ink-50` canvas with white cards.
+- App: 260 px `surface` sidebar + sticky 64 px top bar; content on a `canvas` background with `surface` cards.
 - Grid: 3-up course cards on wide screens, 2-up on tablet, 1-up on mobile.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64. Prefer generous section spacing over nested padding.
 - Radii: 4 px for buttons, inputs, cards, and badges; pills only for search, avatars, and filter chips.
@@ -48,12 +73,12 @@ Body text on white is `ink-900`; muted text is `ink-500` or darker. Brand purple
 
 ## Components
 
-- **Buttons:** 4 px radius, 600 weight, 40–48 px height, purple fill with white text; secondary is 1 px ink border on white; ghost is text-only. Visible focus ring in `brand-500`.
+- **Buttons:** 4 px radius, 600 weight, 40–48 px height, purple fill with white text; secondary is a 1 px `body` border on `surface`; ghost is text-only. Visible focus ring in `brand-500`.
 - **Course card:** 16:9 generated thumbnail, 1 px border, title 700 at 16–18 px, muted meta row, status badge, footer action. The title and the footer action link to the course; the card raises on hover.
 - **Badges:** 4 px radius, 12 px semibold. Yellow `deal` for highlight, green for passed, purple-soft for in progress, white outline for neutral.
-- **Progress:** 4–8 px track in `ink-100`, fill in `brand-600`; pair with a numeric label.
-- **Navigation:** white surfaces, 1 px `ink-200` rules, active item gets purple text and a 2 px purple edge. Avoid dark app chrome.
-- **Panels:** white with 1 px border; callouts use `brand-50` or `ink-50`, never gradients as the primary surface.
+- **Progress:** 4–8 px track in `subtle`, fill in `brand-600`; pair with a numeric label.
+- **Navigation:** `surface` panels, 1 px `line` rules, active item gets accent text, an accent-soft fill, and a 2 px purple edge. Avoid dark app chrome outside fixed marketing and auth bands.
+- **Panels:** `surface` with a 1 px `line` border; callouts use `accent-soft` or `canvas`, never gradients as the primary surface.
 - **Thumbnails:** generated from typography and CSS geometry (grid lines, arcs, numerals) in the brand/ink palette. No stock photography and no fake instructor portraits.
 
 ## Motion

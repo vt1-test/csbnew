@@ -40,14 +40,14 @@ export function RoleSelect({ userId, role }: { userId: string; role: UserRole })
         value={value}
         disabled={busy}
         onChange={(event) => change(event.target.value as UserRole)}
-        className="rounded border border-ink-300 bg-white px-2 py-1.5 text-sm disabled:opacity-60"
+        className="rounded border border-line-strong bg-surface px-2 py-1.5 text-sm disabled:opacity-60"
         aria-label="User role"
       >
         <option value="learner">Learner</option>
         <option value="instructor">Instructor</option>
         <option value="admin">Admin</option>
       </select>
-      {error && <p className="mt-1 text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }

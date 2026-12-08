@@ -91,15 +91,15 @@ export default async function LandingPage() {
       <SiteHeader />
 
       <main>
-        <section className="border-b border-ink-200 bg-white">
+        <section className="border-b border-line bg-surface">
           <div className="container-page grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
             <div>
               <p className="eyebrow">Interactive vocabulary training</p>
-              <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink-900 sm:text-5xl xl:text-6xl">
+              <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-body sm:text-5xl xl:text-6xl">
                 Learn the vocabulary.
-                <span className="mt-1 block text-brand-600">Prove you know it.</span>
+                <span className="mt-1 block text-accent">Prove you know it.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-600 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Six practice formats generated from one glossary, with progress tracking and a
                 certificate employers can verify. No filler — just the terms you need to own.
               </p>
@@ -113,16 +113,16 @@ export default async function LandingPage() {
                 </Link>
                 <Link
                   href="#how-it-works"
-                  className="rounded border border-ink-900 bg-white px-6 py-3 text-base font-bold text-ink-900 transition hover:bg-ink-50"
+                  className="rounded border border-body bg-surface px-6 py-3 text-base font-bold text-body transition hover:bg-canvas"
                 >
                   See how it works
                 </Link>
               </div>
 
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600">
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
                 {['Free to create an account', 'Self-paced', 'Verifiable certificate'].map((item) => (
                   <li key={item} className="inline-flex items-center gap-2">
-                    <Icon name="check" className="h-4 w-4 text-brand-600" />
+                    <Icon name="check" className="h-4 w-4 text-accent" />
                     {item}
                   </li>
                 ))}
@@ -133,25 +133,25 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section aria-label="SkillForge at a glance" className="border-b border-ink-200 bg-ink-50">
-          <div className="container-page grid grid-cols-2 divide-ink-200 sm:grid-cols-4 sm:divide-x">
+        <section aria-label="SkillForge at a glance" className="border-b border-line bg-canvas">
+          <div className="container-page grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x">
             {FACTS.map(([value, label]) => (
               <div key={label} className="flex items-baseline gap-2 px-2 py-5 sm:justify-center sm:px-6">
-                <span className="text-2xl font-extrabold tabular-nums text-ink-900">{value}</span>
-                <span className="text-sm text-ink-500">{label}</span>
+                <span className="text-2xl font-extrabold tabular-nums text-body">{value}</span>
+                <span className="text-sm text-muted">{label}</span>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="formats" className="scroll-mt-20 bg-white">
+        <section id="formats" className="scroll-mt-20 bg-surface">
           <div className="container-page py-14 lg:py-20">
             <div className="max-w-2xl">
               <p className="eyebrow">Practice formats</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-body sm:text-4xl">
                 Six ways to practise one glossary
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink-600">
+              <p className="mt-3 text-base leading-relaxed text-muted">
                 Meet the same terms in different formats instead of memorising one screen. Four core
                 activities count toward your certificate; glossary and adventure are bonus practice.
               </p>
@@ -161,23 +161,23 @@ export default async function LandingPage() {
               {FORMATS.map((format, index) => (
                 <article
                   key={format.title}
-                  className="group overflow-hidden rounded border border-ink-200 bg-white transition hover:shadow-soft"
+                  className="group overflow-hidden rounded border border-line bg-surface transition hover:shadow-soft"
                 >
                   <CourseThumb
                     title={format.title}
                     index={index}
-                    className="aspect-[16/7] border-b border-ink-200"
+                    className="aspect-[16/7] border-b border-line"
                   />
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-lg font-extrabold tracking-tight text-ink-900">
+                      <h3 className="text-lg font-extrabold tracking-tight text-body">
                         {format.title}
                       </h3>
                       <Badge variant={format.optional ? 'outline' : 'info'}>
                         {format.optional ? 'Bonus' : 'Core'}
                       </Badge>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-600">{format.description}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{format.description}</p>
                   </div>
                 </article>
               ))}
@@ -186,22 +186,22 @@ export default async function LandingPage() {
         </section>
 
         {featured.length > 0 && (
-          <section id="courses" className="scroll-mt-20 border-y border-ink-200 bg-ink-50">
+          <section id="courses" className="scroll-mt-20 border-y border-line bg-canvas">
             <div className="container-page py-14 lg:py-20">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="max-w-2xl">
                   <p className="eyebrow">Course catalogue</p>
-                  <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+                  <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-body sm:text-4xl">
                     Start with a course
                   </h2>
-                  <p className="mt-3 text-base leading-relaxed text-ink-600">
+                  <p className="mt-3 text-base leading-relaxed text-muted">
                     Every course pairs a glossary with the full set of practice formats. Sign in to
                     open one and start tracking progress.
                   </p>
                 </div>
                 <Link
                   href="/login"
-                  className="text-sm font-bold text-brand-700 underline underline-offset-4 hover:text-brand-800"
+                  className="text-sm font-bold text-accent underline underline-offset-4 hover:text-accent-strong"
                 >
                   View all courses
                 </Link>
@@ -220,39 +220,39 @@ export default async function LandingPage() {
                     href={`/login?next=${encodeURIComponent(`/courses/${course.slug}`)}`}
                     className={
                       featured.length === 1
-                        ? 'group grid overflow-hidden rounded border border-ink-200 bg-white transition hover:shadow-soft focus-visible:shadow-soft md:grid-cols-[1.1fr_1fr]'
-                        : 'group flex flex-col overflow-hidden rounded border border-ink-200 bg-white transition hover:shadow-soft focus-visible:shadow-soft'
+                        ? 'group grid overflow-hidden rounded border border-line bg-surface transition hover:shadow-soft focus-visible:shadow-soft md:grid-cols-[1.1fr_1fr]'
+                        : 'group flex flex-col overflow-hidden rounded border border-line bg-surface transition hover:shadow-soft focus-visible:shadow-soft'
                     }
                   >
                     <CourseThumb
                       title={course.title}
                       className={
                         featured.length === 1
-                          ? 'aspect-video border-b border-ink-200 md:aspect-auto md:min-h-[300px] md:border-b-0 md:border-r'
-                          : 'aspect-video border-b border-ink-200'
+                          ? 'aspect-video border-b border-line md:aspect-auto md:min-h-[300px] md:border-b-0 md:border-r'
+                          : 'aspect-video border-b border-line'
                       }
                     />
                     <div className="flex flex-1 flex-col p-5 lg:p-6">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-muted">
                         Featured course
                       </p>
-                      <h3 className="mt-1 text-xl font-extrabold leading-snug tracking-tight text-ink-900 group-hover:text-brand-700">
+                      <h3 className="mt-1 text-xl font-extrabold leading-snug tracking-tight text-body group-hover:text-accent">
                         {course.title}
                       </h3>
-                      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-600">
+                      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
                         {course.description ?? 'Open the course to review its glossary and activities.'}
                       </p>
-                      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-ink-500">
+                      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted">
                         <span>6 activities</span>
                         <span>Pass mark {course.pass_mark}%</span>
-                        <span className="inline-flex items-center gap-1.5 text-emerald-800">
+                        <span className="inline-flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300">
                           <Icon name="shield" className="h-4 w-4" />
                           Certificate
                         </span>
                       </div>
-                      <div className="mt-4 flex items-center justify-between border-t border-ink-100 pt-3">
-                        <span className="text-xs text-ink-500">Self-paced · Start any time</span>
-                        <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-700">
+                      <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+                        <span className="text-xs text-muted">Self-paced · Start any time</span>
+                        <span className="inline-flex items-center gap-1 text-sm font-bold text-accent">
                           View course
                           <Icon name="arrow" className="h-4 w-4" />
                         </span>
@@ -265,22 +265,22 @@ export default async function LandingPage() {
           </section>
         )}
 
-        <section id="how-it-works" className="scroll-mt-20 bg-white">
+        <section id="how-it-works" className="scroll-mt-20 bg-surface">
           <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:py-20">
             <div>
               <p className="eyebrow">How it works</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-body sm:text-4xl">
                 From first term to verified certificate
               </h2>
               <div className="mt-8 space-y-6">
                 {STEPS.map(([number, title, description]) => (
                   <div key={number} className="flex gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-brand-50 text-sm font-extrabold text-brand-700">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-accent-soft text-sm font-extrabold text-accent">
                       {number}
                     </span>
                     <div>
-                      <h3 className="text-base font-bold text-ink-900">{title}</h3>
-                      <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-600">{description}</p>
+                      <h3 className="text-base font-bold text-body">{title}</h3>
+                      <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">{description}</p>
                     </div>
                   </div>
                 ))}
@@ -288,44 +288,44 @@ export default async function LandingPage() {
             </div>
 
             <div className="relative">
-              <div className="overflow-hidden rounded border border-ink-200 bg-white shadow-soft">
+              <div className="overflow-hidden rounded border border-line bg-surface shadow-soft">
                 <div className="h-2 bg-brand-600" />
                 <div className="p-7 sm:p-9">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink-500">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted">
                       Certificate of completion
                     </p>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
                       <Icon name="award" className="h-5 w-5" />
                     </span>
                   </div>
-                  <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-700">
+                  <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-accent">
                     Awarded to
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold tracking-tight text-ink-900">
+                  <p className="mt-1 text-2xl font-extrabold tracking-tight text-body">
                     Learner name
                   </p>
-                  <p className="mt-4 text-sm text-ink-500">For completing</p>
-                  <p className="text-lg font-bold text-ink-900">
+                  <p className="mt-4 text-sm text-muted">For completing</p>
+                  <p className="text-lg font-bold text-body">
                     {featured[0]?.title ?? 'Workplace Communication'}
                   </p>
-                  <div className="mt-7 grid grid-cols-2 gap-4 border-t border-ink-200 pt-5 text-xs">
+                  <div className="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 text-xs">
                     <div>
-                      <p className="text-ink-500">Final score</p>
-                      <p className="mt-0.5 text-sm font-bold tabular-nums text-ink-900">100%</p>
+                      <p className="text-muted">Final score</p>
+                      <p className="mt-0.5 text-sm font-bold tabular-nums text-body">100%</p>
                     </div>
                     <div>
-                      <p className="text-ink-500">Verify code</p>
-                      <p className="mt-0.5 font-mono text-sm font-bold text-ink-900">SAMPLE-CODE</p>
+                      <p className="text-muted">Verify code</p>
+                      <p className="mt-0.5 font-mono text-sm font-bold text-body">SAMPLE-CODE</p>
                     </div>
                   </div>
-                  <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+                  <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                     <Icon name="shield" className="h-4 w-4" />
                     Publicly verifiable · PDF download
                   </p>
                 </div>
               </div>
-              <span className="absolute -bottom-3 left-6 rounded border border-ink-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink-500 shadow-card">
+              <span className="absolute -bottom-3 left-6 rounded border border-line bg-surface px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-muted shadow-card">
                 Sample certificate
               </span>
             </div>
@@ -368,14 +368,14 @@ export default async function LandingPage() {
                   <p className="text-xs text-white/55">Public verification preview</p>
                 </div>
               </div>
-              <div className="mt-5 border border-white/10 bg-white p-5 text-ink-900">
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-ink-500">
+              <div className="mt-5 border border-white/10 bg-surface p-5 text-body">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
                   Certificate of completion
                 </p>
                 <p className="mt-3 text-xl font-extrabold">Learner name</p>
-                <p className="text-sm text-ink-600">{featured[0]?.title ?? 'Workplace Communication'}</p>
-                <div className="mt-4 flex items-center justify-between border-t border-ink-200 pt-3 text-xs">
-                  <span className="text-ink-500">Final score</span>
+                <p className="text-sm text-muted">{featured[0]?.title ?? 'Workplace Communication'}</p>
+                <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs">
+                  <span className="text-muted">Final score</span>
                   <span className="font-bold tabular-nums">100%</span>
                 </div>
               </div>
@@ -383,13 +383,13 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section className="border-b border-ink-200 bg-brand-50">
+        <section className="border-b border-line bg-accent-soft">
           <div className="container-page flex flex-col items-start justify-between gap-5 py-10 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+              <h2 className="text-2xl font-extrabold tracking-tight text-body">
                 Start with one glossary. Leave with proof.
               </h2>
-              <p className="mt-1 text-sm text-ink-600">
+              <p className="mt-1 text-sm text-muted">
                 Create a free account and open your first course in under a minute.
               </p>
             </div>

@@ -195,7 +195,7 @@ export default function Crossword({ layout, courseId, onComplete }: Props) {
 
   if (layout.placements.length === 0) {
     return (
-      <div className="rounded border border-dashed border-ink-300 bg-white p-8 text-center text-ink-600">
+      <div className="rounded border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
         This course does not have any crossword-eligible terms yet.
       </div>
     );
@@ -211,15 +211,15 @@ export default function Crossword({ layout, courseId, onComplete }: Props) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div>
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-ink-600">
-          <span className="rounded-full bg-brand-50 px-3 py-1 font-bold text-brand-700">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span className="rounded-full bg-accent-soft px-3 py-1 font-bold text-accent">
             {layout.placements.length} words
           </span>
           <span>Letters only. Use Tab to jump between clues.</span>
         </div>
 
         <div
-          className="inline-grid select-none rounded border border-ink-300 bg-ink-800 p-[2px]"
+          className="inline-grid select-none rounded border border-line-strong bg-ink-800 p-[2px]"
           style={{
             gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`,
             gap: 2,
@@ -245,13 +245,13 @@ export default function Crossword({ layout, courseId, onComplete }: Props) {
                   key={key}
                   className={cn(
                     'relative aspect-square',
-                    isActive ? 'bg-amber-200' : highlighted ? 'bg-brand-100' : 'bg-white',
-                    wrong && 'bg-rose-100',
-                    right && 'bg-emerald-100',
+                    isActive ? 'bg-amber-200 dark:bg-amber-500/25' : highlighted ? 'bg-accent-highlight' : 'bg-surface',
+                    wrong && 'bg-rose-100 dark:bg-rose-900/60',
+                    right && 'bg-emerald-100 dark:bg-emerald-900',
                   )}
                 >
                   {numberAt.has(key) && (
-                    <span className="absolute left-[2px] top-0 text-[9px] font-semibold leading-none text-ink-600">
+                    <span className="absolute left-[2px] top-0 text-[9px] font-semibold leading-none text-muted">
                       {numberAt.get(key)}
                     </span>
                   )}
@@ -274,7 +274,7 @@ export default function Crossword({ layout, courseId, onComplete }: Props) {
                     spellCheck={false}
                     aria-label={`Row ${r + 1} column ${c + 1}`}
                     aria-invalid={wrong || undefined}
-                    className="h-full w-full bg-transparent text-center text-sm font-bold uppercase text-ink-900 outline-none sm:text-base"
+                    className="h-full w-full bg-transparent text-center text-sm font-bold uppercase text-body outline-none sm:text-base"
                   />
                 </div>
               );
@@ -297,12 +297,12 @@ export default function Crossword({ layout, courseId, onComplete }: Props) {
           </Button>
         </div>
 
-        {error && <p className="mt-3 text-sm font-medium text-rose-600">{error}</p>}
+        {error && <p className="mt-3 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>}
 
         {submitted && (
           <div
             className={`mt-4 rounded p-4 text-sm ${
-              submitted.passed ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'
+              submitted.passed ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-200'
             }`}
             role="status"
           >
@@ -356,7 +356,7 @@ function ClueList({
 }) {
   return (
     <div>
-      <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-500">{title}</h3>
+      <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{title}</h3>
       <ol className="space-y-1">
         {items.map((placement) => {
           const isActive =
@@ -366,12 +366,12 @@ function ClueList({
               <button
                 type="button"
                 onClick={() => onPick(placement)}
-                className={`w-full rounded px-2 py-1 text-left transition hover:bg-ink-100 ${
-                  isActive ? 'bg-brand-50 text-brand-800' : 'text-ink-700'
+                className={`w-full rounded px-2 py-1 text-left transition hover:bg-subtle ${
+                  isActive ? 'bg-accent-soft text-accent-strong' : 'text-body-soft'
                 }`}
               >
                 <span className="font-bold">{placement.number}.</span> {placement.clue}{' '}
-                <span className="text-ink-400">({placement.length})</span>
+                <span className="text-faint">({placement.length})</span>
               </button>
             </li>
           );

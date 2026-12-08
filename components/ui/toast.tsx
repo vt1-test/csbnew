@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 export type ToastVariant = 'success' | 'error' | 'info';
 
 const styles: Record<ToastVariant, string> = {
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  error: 'border-rose-200 bg-rose-50 text-rose-900',
-  info: 'border-brand-200 bg-brand-50 text-brand-900',
+  success: 'border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200',
+  error: 'border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-200',
+  info: 'border-accent-line bg-accent-soft text-accent-strong',
 };
 
 export function Toast({

@@ -22,7 +22,7 @@ export function Logo({
         <span
           className={cn(
             'text-[22px] font-extrabold leading-none tracking-tight',
-            inverse ? 'text-white' : 'text-ink-900',
+            inverse ? 'text-white' : 'text-body',
           )}
         >
           SkillForge

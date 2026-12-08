@@ -60,14 +60,14 @@ export function LoginForm() {
   return (
     <form
       onSubmit={submit}
-      className="w-full max-w-[400px] space-y-5 rounded border border-ink-200 bg-white p-7 sm:p-8"
+      className="w-full max-w-[400px] space-y-5 rounded border border-line bg-surface p-7 sm:p-8"
     >
       <div>
         <p className="eyebrow">Welcome back</p>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink-900">
+        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-body">
           Sign in to SkillForge
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           Continue your course and track your progress.
         </p>
       </div>
@@ -97,7 +97,7 @@ export function LoginForm() {
       </Field>
 
       {error && (
-        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p className="rounded border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
           {error}
         </p>
       )}
@@ -106,10 +106,10 @@ export function LoginForm() {
         {busy ? 'Signing in…' : 'Sign in'}
       </Button>
 
-      <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-ink-400">
-        <span className="h-px flex-1 bg-ink-200" />
+      <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-faint">
+        <span className="h-px flex-1 bg-line" />
         or
-        <span className="h-px flex-1 bg-ink-200" />
+        <span className="h-px flex-1 bg-line" />
       </div>
 
       <Button type="button" variant="secondary" className="w-full" onClick={google} disabled={busy}>
@@ -131,12 +131,12 @@ export function LoginForm() {
         Continue with Google
       </Button>
 
-      <p className="text-center text-sm text-ink-600">
-        <Link href="/forgot-password" className="font-semibold text-brand-700 hover:underline">
+      <p className="text-center text-sm text-muted">
+        <Link href="/forgot-password" className="font-semibold text-accent hover:underline">
           Forgot password?
         </Link>
         <span className="mx-2 text-ink-300">·</span>
-        <Link href="/register" className="font-semibold text-brand-700 hover:underline">
+        <Link href="/register" className="font-semibold text-accent hover:underline">
           Create account
         </Link>
       </p>

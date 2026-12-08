@@ -19,19 +19,19 @@ export default async function AdminUsersPage() {
     <main className="px-4 py-8 sm:px-6 lg:px-8">
       <div>
         <p className="eyebrow">People</p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">Users</h1>
-        <p className="mt-1 max-w-2xl text-sm text-ink-600">
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-body">Users</h1>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
           Change a learner&apos;s role or open their profile to review progress. Role changes are
           written to the audit log, and the last administrator cannot be demoted.
         </p>
       </div>
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-500">
+      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">
         {users?.length ?? 0} {(users?.length ?? 0) === 1 ? 'profile' : 'profiles'}
       </p>
 
       {error ? (
-        <p className="mt-4 rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <p className="mt-4 rounded-md border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950 p-4 text-sm text-rose-700">
           {error.message}
         </p>
       ) : (

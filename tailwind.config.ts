@@ -1,10 +1,26 @@
 import type { Config } from 'tailwindcss';
 
 export default {
+  darkMode: 'class',
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        canvas: 'rgb(var(--canvas) / <alpha-value>)',
+        subtle: 'rgb(var(--subtle) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        'line-strong': 'rgb(var(--line-strong) / <alpha-value>)',
+        body: 'rgb(var(--body) / <alpha-value>)',
+        'body-soft': 'rgb(var(--body-soft) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        faint: 'rgb(var(--faint) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        'accent-strong': 'rgb(var(--accent-strong) / <alpha-value>)',
+        'accent-soft': 'rgb(var(--accent-soft) / <alpha-value>)',
+        'accent-line': 'rgb(var(--accent-line) / <alpha-value>)',
+        'accent-ring': 'rgb(var(--accent-ring) / <alpha-value>)',
+        'accent-highlight': 'rgb(var(--accent-highlight) / <alpha-value>)',
         brand: {
           50: '#f7f0fe',
           100: '#efe0fd',

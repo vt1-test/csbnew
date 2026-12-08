@@ -45,7 +45,7 @@ export function GlossaryList({ terms, courseSlug }: { terms: Term[]; courseSlug:
             placeholder="Search terms and definitions…"
           />
         </div>
-        <p className="text-sm text-ink-500" aria-live="polite">
+        <p className="text-sm text-muted" aria-live="polite">
           {filtered.length} of {terms.length} terms
         </p>
       </div>
@@ -57,7 +57,7 @@ export function GlossaryList({ terms, courseSlug }: { terms: Term[]; courseSlug:
           className={`rounded-full px-3 py-1 text-xs font-bold transition ${
             letter === null
               ? 'bg-brand-600 text-white'
-              : 'bg-white text-ink-600 ring-1 ring-ink-200 hover:bg-ink-50'
+              : 'bg-surface text-muted ring-1 ring-line hover:bg-canvas'
           }`}
         >
           All
@@ -71,7 +71,7 @@ export function GlossaryList({ terms, courseSlug }: { terms: Term[]; courseSlug:
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
               letter === item
                 ? 'bg-brand-600 text-white'
-                : 'bg-white text-ink-600 ring-1 ring-ink-200 hover:bg-ink-50'
+                : 'bg-surface text-muted ring-1 ring-line hover:bg-canvas'
             }`}
           >
             {item}
@@ -81,25 +81,25 @@ export function GlossaryList({ terms, courseSlug }: { terms: Term[]; courseSlug:
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {filtered.map((term) => (
-          <article key={term.id} className="rounded border border-ink-200 bg-white p-4">
+          <article key={term.id} className="rounded border border-line bg-surface p-4">
             <div className="flex items-start justify-between gap-2">
-              <h2 className="font-bold text-ink-900">{term.term}</h2>
+              <h2 className="font-bold text-body">{term.term}</h2>
               {term.crossword_eligible && <Badge variant="info">Crossword</Badge>}
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600">{term.definition}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{term.definition}</p>
           </article>
         ))}
       </div>
 
       {filtered.length === 0 && (
-        <p className="mt-8 rounded border border-dashed border-ink-300 p-8 text-center text-sm text-ink-500">
+        <p className="mt-8 rounded border border-dashed border-line-strong p-8 text-center text-sm text-muted">
           No terms match that search.
         </p>
       )}
 
-      <div className="mt-8 rounded border border-brand-100 bg-brand-50 p-5">
-        <h2 className="font-bold text-brand-950">Ready to test yourself?</h2>
-        <p className="mt-1 text-sm text-brand-800">
+      <div className="mt-8 rounded border border-accent-line bg-accent-soft p-5">
+        <h2 className="font-bold text-accent-strong">Ready to test yourself?</h2>
+        <p className="mt-1 text-sm text-accent-strong">
           Move on to flash cards or the quiz once you have reviewed the glossary.
         </p>
         <Link

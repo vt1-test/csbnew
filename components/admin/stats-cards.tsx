@@ -21,12 +21,12 @@ export function StatsCards({ stats }: { stats: AdminStats | null }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
       {cards.map((card) => (
-        <div key={card.label} className="rounded border border-ink-200 bg-white p-5">
+        <div key={card.label} className="rounded border border-line bg-surface p-5">
           <div className="flex items-start justify-between gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">{card.label}</p>
-            <Icon name={ICONS[card.label]} className="h-4 w-4 text-brand-600" />
+            <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{card.label}</p>
+            <Icon name={ICONS[card.label]} className="h-4 w-4 text-accent" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold tabular-nums tracking-tight text-ink-900">
+          <p className="mt-2 text-3xl font-extrabold tabular-nums tracking-tight text-body">
             {card.value}
           </p>
         </div>

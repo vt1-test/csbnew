@@ -91,16 +91,16 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
           aria-label="Search glossary terms"
         />
         <div className="flex items-center gap-2">
-          <span className="text-sm text-ink-500">{filtered.length} shown</span>
+          <span className="text-sm text-muted">{filtered.length} shown</span>
           <Button size="sm" onClick={() => setAdding(true)}>
             Add term
           </Button>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded border border-ink-200 bg-white">
+      <div className="overflow-x-auto rounded border border-line bg-surface">
         <table className="w-full min-w-[720px] text-sm">
-          <thead className="border-b border-ink-200 bg-ink-50 text-left text-[11px] uppercase tracking-wide text-ink-500">
+          <thead className="border-b border-line bg-canvas text-left text-[11px] uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-bold">#</th>
               <th className="px-4 py-3 font-bold">Term</th>
@@ -111,10 +111,10 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
           </thead>
           <tbody>
             {filtered.map((term) => (
-              <tr key={term.id} className="border-t border-ink-100 align-top first:border-t-0 hover:bg-ink-50/60">
-                <td className="px-4 py-3.5 tabular-nums text-ink-400">{term.sort_order}</td>
-                <td className="px-4 py-3.5 font-bold text-ink-900">{term.term}</td>
-                <td className="max-w-xl px-4 py-3.5 leading-relaxed text-ink-600">{term.definition}</td>
+              <tr key={term.id} className="border-t border-line align-top first:border-t-0 hover:bg-canvas/60">
+                <td className="px-4 py-3.5 tabular-nums text-faint">{term.sort_order}</td>
+                <td className="px-4 py-3.5 font-bold text-body">{term.term}</td>
+                <td className="max-w-xl px-4 py-3.5 leading-relaxed text-muted">{term.definition}</td>
                 <td className="px-4 py-3.5">
                   <button
                     type="button"
@@ -123,8 +123,8 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
                     aria-pressed={term.crossword_eligible}
                     className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
                       term.crossword_eligible
-                        ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                        : 'bg-ink-100 text-ink-500 hover:bg-ink-200'
+                        ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-800'
+                        : 'bg-subtle text-muted hover:bg-line'
                     }`}
                   >
                     {term.crossword_eligible ? 'Eligible' : 'Excluded'}
@@ -137,7 +137,7 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-rose-600 hover:bg-rose-50"
+                    className="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:bg-rose-950"
                     onClick={() => remove(term)}
                     disabled={busyId === term.id}
                   >
@@ -148,7 +148,7 @@ export function TermTable({ courseId, terms }: { courseId: string; terms: Term[]
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} className="p-8 text-center text-sm text-ink-500">
+                <td colSpan={5} className="p-8 text-center text-sm text-muted">
                   {terms.length === 0 ? 'No terms yet. Add one or import a CSV.' : 'No terms match your search.'}
                 </td>
               </tr>
